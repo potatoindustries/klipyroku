@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klipy Roku 2026 - Plebiscyt</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+ 
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    html, body { height: 100%; }
+ 
+    body {
+      background: radial-gradient(circle at 50% 20%, #1c1813 0%, #0a0a0a 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+ 
+    .top-ticker {
+      background: linear-gradient(90deg, #c5a059, #f3e5ab, #c5a059);
+      color: #0a0a0a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 7px 0;
+      text-align: center;
+      display: flex;
+      justify-content: space-around;
+      border-bottom: 1px solid rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+ 
+    #home-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 50px 20px;
+      text-align: center;
+    }
+ 
+    .brand-logo-container { margin-top: 40px; max-width: 100%; }
+ 
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+ 
+    .logo-holy {
+      font-weight: 900;
+      font-size: clamp(36px, 8vw, 64px);
+      line-height: 1;
+      letter-spacing: -1px;
+      color: #f3e5ab;
+      border: 4px solid #d4af37;
+      padding: 10px 22px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 0 18px rgba(212, 175, 55, 0.12);
+    }
+ 
+    .logo-divider {
+      width: 2px;
+      align-self: stretch;
+      background: linear-gradient(180deg, transparent, #d4af37, transparent);
+    }
+ 
+    .logo-antosie {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      font-family: 'Cinzel', serif;
+      line-height: 1;
+    }
+ 
+    .logo-antosie .zlote {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(18px, 3.6vw, 30px);
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #d4af37;
+    }
+ 
+    .logo-antosie .year {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #0a0a0a;
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+ 
+    .logo-antosie .antosie {
+      font-size: clamp(34px, 7vw, 58px);
+      letter-spacing: 5px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff2cc 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+ 
+    .sub-edition {
+      margin-top: 22px; font-size: 11px; letter-spacing: 4px;
+      color: #a89f91; text-transform: uppercase;
+    }
+ 
+    @media (max-width: 640px) {
+      .logo-divider { display: none; }
+      .logo-antosie { align-items: center; text-align: center; }
+    }
+ 
+    .btn-start {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+      color: #0a0a0a; border: none; padding: 18px 50px;
+      font-size: 16px; font-weight: 800; letter-spacing: 2px;
+      border-radius: 6px; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s ease; text-transform: uppercase;
+    }
+ 
+    .btn-start:hover {
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.55);
+    }
+ 
+    .home-sponsors {
+      display: flex; gap: 35px; align-items: center; opacity: 0.5;
+      font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #d4af37;
+    }
+ 
+    #voting-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
+ 
+    .voting-header {
+      height: 70px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 35px; background: #0d0d0d;
+      flex-shrink: 0;
+    }
+ 
+    .btn-back-home {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #f3e5ab;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+ 
+    .btn-back-home:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #d4af37;
+    }
+ 
+    .category-title {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #f3e5ab;
+      text-transform: uppercase;
+    }
+ 
+    .mini-logo {
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      font-size: 13px;
+      font-weight: 700;
+    }
+ 
+    .voting-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 35px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+ 
+    #categories-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+ 
+    .category-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      align-content: stretch;
+      justify-items: stretch;
+      overflow-y: auto;
+    }
+ 
+    .category-view.active { display: grid; }
+ 
+    .nominee-card {
+      background: transparent;
+      border: 2px solid #29241c;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      max-width: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      position: relative;
+    }
+ 
+    .nominee-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+ 
+    .nominee-card.selected {
+      border-color: #d4af37;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+      background: transparent;
+    }
+ 
+    .video-container {
+      position: relative;
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 0;
+      background: #000;
+      overflow: hidden;
+    }
+ 
+    .video-container iframe,
+    .video-container img {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      display: block;
+      object-fit: cover;
+      z-index: 1;
+    }
+ 
+    .video-container img {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+ 
+    .footer-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+ 
+    .btn-expand {
+      background: #241f17;
+      border: 1px solid #4a3f2b;
+      color: #d4af37;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0;
+      line-height: 0;
+      aspect-ratio: 1 / 1;
+      min-width: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+ 
+    .btn-expand svg { display: block; pointer-events: none; }
+ 
+    .btn-expand:hover {
+      border-color: #d4af37;
+      background: #2e281d;
+    }
+ 
+    /* Overlay pełnoekranowy */
+    #media-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+ 
+    #media-overlay.open { display: flex; }
+ 
+    .overlay-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 1600px;
+    }
+ 
+    .overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+ 
+    .overlay-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #f3e5ab;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+ 
+    .overlay-close {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f3e5ab;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+ 
+    .overlay-close:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: #d4af37;
+    }
+ 
+    .overlay-media {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+ 
+    .overlay-media img,
+    .overlay-media iframe {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: contain;
+      display: block;
+    }
+ 
+    .overlay-media img { object-fit: contain; }
+ 
+    .card-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 100%);
+      padding: 26px 14px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+ 
+    .card-footer .footer-actions { pointer-events: auto; }
+ 
+ 
+    .nominee-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e8e2d5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 65%;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+ 
+    .vote-badge {
+      background: #241f17;
+      border: 1px solid #4a3f2b;
+      color: #d4af37;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+ 
+    .nominee-card.selected .vote-badge {
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      color: #0a0a0a;
+      border-color: #f3e5ab;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+ 
+    .voting-footer {
+      height: 75px;
+      background: #0a0a0a;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 35px;
+      position: relative;
+      flex-shrink: 0;
+    }
+ 
+    .footer-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+ 
+    .nav-arrow-btn,
+    .btn-next-cat {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+      color: #0a0a0a;
+      border: none;
+      padding: 13px 28px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+ 
+    .nav-arrow-btn:hover:not(:disabled),
+    .btn-next-cat:hover {
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+ 
+    .nav-arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+ 
+    .stepper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+ 
+    .stepper-text { font-size: 12px; color: #a89f91; }
+ 
+    .stepper-bars {
+      display: flex;
+      gap: 5px;
+      width: min(640px, 42vw);
+    }
+ 
+    .tick {
+      flex: 1;
+      min-width: 0;
+      height: 6px;
+      background: #2a251c;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+ 
+    .tick i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #aa7c11, #d4af37);
+      transition: width 0.5s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+ 
+    .tick.active i { width: 100%; }
+ 
+    .tick.current i {
+      background: linear-gradient(90deg, #d4af37, #f3e5ab);
+      box-shadow: 0 0 8px rgba(243, 229, 171, 0.6);
+    }
+ 
+    /* ===== Animacja przejścia: napis kategorii na środku -> fade in kafelków ===== */
+    .voting-body { position: relative; }
+ 
+    #category-splash {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+      opacity: 0;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(36px, 7vw, 96px);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff2cc 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.45));
+    }
+ 
+    #category-splash.show { animation: splashInOut 2s ease forwards; }
+ 
+    @keyframes splashInOut {
+      0%   { opacity: 0; }
+      15%  { opacity: 1; }
+      55%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+ 
+    @keyframes tileFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+ 
+    /* backwards: kafelki są niewidoczne w czasie opóźnienia, a po animacji działa normalny hover */
+    .category-view.active .nominee-card {
+      animation: tileFadeIn 1s ease-out backwards;
+      animation-delay: calc(1s + var(--i, 0) * 40ms);
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      #category-splash { display: none; }
+      .category-view.active .nominee-card { animation: none !important; }
+    }
+ 
+    /* ===== Animacja wyboru klipu (subtelne złote podświetlenie) ===== */
+    .nominee-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      border-radius: 12px;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 36px rgba(212, 175, 55, 0.28);
+    }
+ 
+    .nominee-card.flash::after { animation: selectFlash 0.7s ease-out; }
+ 
+    @keyframes selectFlash {
+      0%   { opacity: 0; }
+      30%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+ 
+    /* ===== Ekran podsumowania głosów ===== */
+    #summary-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
+ 
+    .summary-body { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 35px 40px; }
+    .summary-inner { max-width: 1400px; margin: 0 auto; }
+ 
+    .summary-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+ 
+    .summary-stats { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+ 
+    .stat {
+      min-width: 170px;
+      padding: 14px 26px;
+      text-align: center;
+      background: linear-gradient(180deg, #17130d, #0f0d0a);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+    }
+ 
+    .stat-val {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f3e5ab;
+    }
+ 
+    .stat-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #a89f91;
+    }
+ 
+    .stat-boost { min-width: 260px; }
+    .stat-boost .stat-val { font-size: 18px; line-height: 1.3; padding-top: 6px; color: #d4af37; }
+ 
+    .summary-hint {
+      max-width: 720px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #c9c1b3;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 12px 18px;
+    }
+ 
+    .summary-hint strong { color: #d4af37; }
+ 
+    #summary-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+ 
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      background: #0f0d0a;
+      border: 2px solid #29241c;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+ 
+    .summary-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+    .summary-card.empty { opacity: 0.65; }
+ 
+    .summary-card.boosted {
+      border-color: #d4af37;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+ 
+    .sc-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000 center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a3f2b;
+      font-size: 44px;
+    }
+ 
+    .sc-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 45%);
+      pointer-events: none;
+    }
+ 
+    .sc-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(10, 10, 10, 0.8);
+      color: #f3e5ab;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+ 
+    .sc-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      color: #0a0a0a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+    }
+ 
+    .sc-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 4px;
+    }
+ 
+    .sc-pick {
+      min-width: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+ 
+    .sc-pts {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #241f17;
+      border: 1px solid #4a3f2b;
+      color: #d4af37;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+ 
+    .summary-card.boosted .sc-pts {
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      border-color: #f3e5ab;
+      color: #0a0a0a;
+    }
+ 
+    .btn-boost {
+      margin: 12px 16px 16px;
+      padding: 12px;
+      background: #241f17;
+      border: 1px solid #4a3f2b;
+      border-radius: 8px;
+      color: #d4af37;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+ 
+    .btn-boost:hover:not(:disabled) { border-color: #d4af37; background: #2e281d; }
+ 
+    .summary-card.boosted .btn-boost {
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      border-color: #f3e5ab;
+      color: #0a0a0a;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+    }
+ 
+    .btn-boost:disabled { opacity: 0.4; cursor: not-allowed; }
+ 
+    @keyframes cardFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+ 
+    @keyframes boostGlow {
+      from { border-color: #29241c; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); }
+    }
+ 
+    #summary-list.enter .summary-card {
+      animation: cardFade 0.45s ease-out backwards;
+      animation-delay: calc(var(--i, 0) * 30ms);
+    }
+ 
+    .summary-card.pop { animation: boostGlow 0.5s ease-out; }
+ 
+    #summary-status { font-size: 12px; color: #a89f91; text-align: center; }
+    #summary-status.done { color: #f3e5ab; font-weight: 700; }
+ 
+    @media (max-width: 700px) {
+      .summary-body { padding: 20px 16px 32px; }
+      #summary-list { grid-template-columns: 1fr; }
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      .nominee-card.flash::after,
+      #summary-list.enter .summary-card,
+      .summary-card.pop { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="top-ticker">
+    <span>PLEBISCYT KLIPÓW ROKU ✦</span>
+    <span>PLEBISCYT KLIPÓW ROKU ✦</span>
+    <span>PLEBISCYT KLIPÓW ROKU ✦</span>
+    <span>PLEBISCYT KLIPÓW ROKU ✦</span>
+  </div>
+ 
+  <main id="home-screen">
+    <div></div>
+    <div class="brand-logo-container">
+      <div class="brand-logo">
+        <div class="logo-holy">POTATO</div>
+        <div class="logo-divider"></div>
+        <div class="logo-antosie">
+          <span class="zlote">KLIPY <span class="year">2026</span></span>
+          <span class="antosie">ROKU</span>
+        </div>
+      </div>
+      <div class="sub-edition">II Edycja corocznego plebiscytu</div>
+    </div>
+ 
+    <div>
+      <p style="color: #dcd6cd; margin-bottom: 20px;">Zagłosuj na swoich faworytów w plebiscycie!</p>
+      <button class="btn-start" onclick="startVoting()">Rozpocznij Głosowanie</button>
+    </div>
+ 
+    <div class="home-sponsors">
+      <span>HOLY</span>
+      <span>FORTUNA</span>
+      <span>inStreamly</span>
+      <span>GBS</span>
+      <span>feat.store</span>
+    </div>
+  </main>
+ 
+  <div id="voting-screen">
+    <header class="voting-header">
+      <button class="btn-back-home" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
+      <h1 class="category-title" id="display-category-title">GIF ROKU</h1>
+      <div class="mini-logo">KLIPY ROKU 2026</div>
+    </header>
+ 
+    <div class="voting-body">
+      <div id="categories-container"></div>
+      <div id="category-splash" aria-hidden="true"></div>
+    </div>
+ 
+    <footer class="voting-footer">
+      <div class="footer-navigation">
+        <button class="nav-arrow-btn" id="prev-btn" onclick="navigateCategory(-1)">◀ POPRZEDNIA KATEGORIA</button>
+ 
+        <div class="stepper">
+          <span class="stepper-text" id="stepper-text">1 / 18</span>
+          <div class="stepper-bars" id="stepper-ticks"></div>
+        </div>
+ 
+        <button class="btn-next-cat" id="next-btn" onclick="navigateCategory(1)">
+          NASTĘPNA KATEGORIA ▶
+        </button>
+      </div>
+    </footer>
+  </div>
+ 
+  <div id="summary-screen">
+    <header class="voting-header">
+      <button class="btn-back-home" onclick="backToVoting()">◀ WRÓĆ DO GŁOSOWANIA</button>
+      <h1 class="category-title">TWOJE GŁOSY</h1>
+      <div class="mini-logo">KLIPY ROKU 2026</div>
+    </header>
+ 
+    <div class="summary-body">
+      <div class="summary-inner">
+        <div class="summary-intro">
+          <div class="summary-stats">
+            <div class="stat"><span class="stat-val" id="stat-votes">0 / 0</span><span class="stat-label">GŁOSY</span></div>
+            <div class="stat"><span class="stat-val" id="stat-points">0</span><span class="stat-label">PUNKTY</span></div>
+            <div class="stat stat-boost"><span class="stat-val" id="stat-boost">—</span><span class="stat-label">PODBITA KATEGORIA</span></div>
+          </div>
+          <p class="summary-hint">Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).</p>
+        </div>
+        <div id="summary-list"></div>
+      </div>
+    </div>
+ 
+    <footer class="voting-footer">
+      <button class="nav-arrow-btn" onclick="goToHome()">STRONA GŁÓWNA</button>
+      <div id="summary-status"></div>
+      <button class="btn-next-cat" id="submit-btn" onclick="submitVotes()">ZATWIERDŹ GŁOSY ✔</button>
+    </footer>
+  </div>
+ 
+  <div id="media-overlay" onclick="if(event.target===this) closeOverlay()">
+    <div class="overlay-inner">
+      <div class="overlay-header">
+        <span class="overlay-title" id="overlay-title"></span>
+        <button class="overlay-close" onclick="closeOverlay()">✕ ZAMKNIJ</button>
+      </div>
+      <div class="overlay-media" id="overlay-media"></div>
+    </div>
+  </div>
+ 
+  <script>
+    const CATEGORIES = [
+      { title: "GRA ROKU", clips: [
+        { name: "Counter Strike 2", type: "image", url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/6328493f4cc4a8fb83e1149be1cac5a7823fe588/capsule_616x353.jpg?t=1793054556" },
+        { name: "BeamNG.drive", type: "image", url: "https://image.api.playstation.com/vulcan/ap/rnd/202609/2516/fa82d983b81e363a35f10a80e95b823a616c22cefdfcac1b.jpg" },
+        { name: "Dirt Rally 2.0", type: "image", url: "https://image.api.playstation.com/vulcan/img/cfn/11307q_TpZyXKTmSvoFxUMRNusBLoMS___MbDxi_c_d8XhsIRPrXjBJxrCjZY1bbMJCrx5uIq3lm569Oe05jtLImLKAvdSf2.png" },
+        { name: "Farming Simulator 22", type: "image", url: "https://image.api.playstation.com/vulcan/img/rnd/202107/0508/ZFCbwcMpxmEP2WeIKaRWzNdt.png" },
+        { name: "Bombanana", type: "image", url: "https://store-images.s-microsoft.com/image/apps.9820.14097153195873930.b88e1b33-6074-494f-a029-230a76c1d2c9.37b85b83-f3af-4470-96b0-5532c537ce0d" },
+        { name: "GTA Online", type: "image", url: "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/4ka18ao8a4o227/632b5c8862ffdfbad33eb015f78d3ba5b90fa991.jpg" },
+        { name: "Off-road With Your Friends", type: "image", url: "https://i.ytimg.com/vi/uexN6AXdXA8/maxresdefault.jpg" },
+        { name: "Gone Fishing", type: "image", url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3645890/c252196c0f0978d1654a551080a347fe9150136e/header.jpg?t=1792492815" },
+        { name: "Minecraft", type: "image", url: "https://gaming-cdn.com/images/products/12567/orig/minecraft-java-bedrock-edition-pc-cover.jpg?v=1768710858" },
+      ]},
+      
+      { title: "GIF ROKU", clips: [
+        { name: "LOW CORTISOL", url: "https://media.discordapp.net/attachments/1355838738680512607/1473035299918581904/image.gif?ex=6b2b7547&is=6b2a23c7&hm=98431a9e2f870be224217ad597ec95deff9a4e762299e3201724502613f0508c" },
+        { name: "Dziękuję", url: "https://media.discordapp.net/attachments/1555296209051320470/1574529202458468402/image.gif?ex=6b2b8cd7&is=6b2a3b57&hm=59b34def92b8419b4b1de41cc4da9b58ea758a72bf0c16b73840b2899b3d2472" },
+        { name: "Buziak", url: "https://media.discordapp.net/attachments/1520193474736029897/1550584947042025492/buziaki.gif?ex=6b2b7403&is=6b2a2283&hm=540aed3d8d499fc9fb757f9bf42d8b33655554c6bb9a3efefd51fa6907874b33&width=722&height=1280" },
+        { name: "Jadę na dziwki", url: "https://media.discordapp.net/attachments/1555296209051320470/1562490916181123072/IMG_2952.gif?ex=6b2beb90&is=6b2a9a10&hm=8f09405f3a1c27115ed2da25af363fa436ea6fdc5398ccd92382f18b72a22a15" },
+        { name: "Czas tyka", url: "https://media.discordapp.net/attachments/1008751263804039279/1518322990708817920/krz.gif?ex=6b2b6b3a&is=6b2a19ba&hm=c166578568f822cb43da37541b7c9e7961cab3cdd85dd71aa6d1f65fb3cc93af" },
+        { name: "Ibuprom", url: "https://media.discordapp.net/attachments/914485273407160371/1474836942192377947/obraz_2026-02-21_193503827.gif?ex=6b2b6bb0&is=6b2a1a30&hm=e7100e76b7bcf4aba7c93d661a292bbc2d5907f56fbc404a50b9b4da16032295" },
+        { name: "usun wiadomosc", url: "https://media.discordapp.net/attachments/958074431547265104/1549889226315796480/image-43.gif?ex=6b2b8f13&is=6b2a3d93&hm=97059c0d81697c6bfa43f034a86f82a0c5f3cef8df2e3001ff852994920c5ce3" },
+        { name: "GOD BLESS LUBATÓWKA", url: "https://media.discordapp.net/attachments/1355838738680512607/1472215481938345994/26FB6A0D-65BC-4551-BB5C-05E34B43C90B.gif?ex=6b2bc583&is=6b2a7403&hm=7c4d7b2b49fea77e6672b19db4557afc342286de9a2b85700f60ac07345d9f10" },
+        { name: "Ja pytałem", url: "https://media.discordapp.net/attachments/1356735821738414142/1544423743445799022/4787_1.gif?ex=6b2b7372&is=6b2a21f2&hm=d241c0918e1316f5f77db811e324bf51a6fab9a99a668ffc36d438718d7070a0" },
+ 
+      ]},
+  
+      { title: "GRA ROBLOX ROKU", clips: [
+        { name: "Wyboisty Lot", url: "https://i.ytimg.com/vi/q4C-9GAYSI8/maxresdefault.jpg" },
+        { name: "Work at a Pizza Place", url: "https://cdn.nichesites.pikoya.com/new_robloxgo_com/images/games/78430/gallery/110903_thumb.jpg" },
+        { name: "FATHOM", url: "https://i.ytimg.com/vi/-J6FVT9c9RE/maxresdefault.jpg" },
+        { name: "Exit 8", url: "https://i.ytimg.com/vi/tVQCYTY1_V4/maxresdefault.jpg" },
+        { name: "Paint and Seek", url: "https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/paint_and_seek_codes_june_2026_hero_db05c7cedb.webp" },
+        { name: "Backseat Rally", url: "https://assetsio.gnwcdn.com/backseatrally_guide_header.jpg?width=690&quality=85&format=jpg&dpr=3&auto=webp" },
+        { name: "ChinaSide Tycoon", url: "https://twinfinite.net/wp-content/uploads/2026/09/chinaside-tycoon-codes.jpg?fit=1200%2C675" },
+        { name: "Polish Car Driving", url: "https://samequizy.pl/wp-content/uploads/2023/09/30/images_950fbac06d81.jpeg" },
+        { name: "MotoLegends", url: "https://i.ytimg.com/vi/oB15-rZ35Ic/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFj7jqjWBA0xpj2RKLcl0yhZKhMw" }
+      ]},
+      { title: "EVENT ROKU", clips: [
+        { name: "Serwer Hytale", url: "https://media.discordapp.net/attachments/1047141661307842691/1462896030352670720/hytale-headline.png?ex=6b298218&is=6b283098&hm=96de267042b25e906b381b2aac226715cf4574089b9cf2de4c6904f572273db9&format=webp&quality=lossless" },
+        { name: "Turniej Dirt Rally (R5)", url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690790/6d317578533817d4d786cd0209d13786a5ec7177/ss_6d317578533817d4d786cd0209d13786a5ec7177.1920x1080.jpg?t=1789553676" },
+        { name: "Afryka 2", url: "https://media.discordapp.net/attachments/1047141661307842691/1471911358386798728/Afryka_2_okadka.png?ex=6b2958c6&is=6b280746&hm=8452a580c97c166be0dfce94b1c2200fb2a52c96bbef0d723ae4f062fc285e09&format=webp&quality=lossless" },
+        { name: "Showmatch CS 1.6", url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10/0000000132.1920x1080.jpg?t=1745368572" },
+        { name: "Turniej Dirt Rally (Grupa A)", url: "https://cdnb.artstation.com/p/assets/images/images/023/995/733/large/magesh-kumar-legacy-01.jpg?1580984236" },
+        { name: "Serwer Minecraft", url: "https://img.youtube.com/vi/KzOSB4FebK4/maxresdefault.jpg" },
+ 
+      ]},
+      { title: "CHAOS ROKU", clips: [
+        { name: "D4xan", url: "https://www.youtube.com/embed/ajDySgcW81c?si=dRh31sJl5474tR3d" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "CRINGE ROKU", clips: [
+        { name: "Whit3", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "WTOPA ROKU", clips: [
+        { name: "D4xan", url: "https://www.youtube-nocookie.com/embed/qEdrTE3X8r4" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "TERAZ RODZINA", clips: [
+        { name: "Katarzyna Siemaszko", url: "https://discord.com/channels/@me/1356534862361788452/1584220856089972830" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "FART ROKU", clips: [
+        { name: "Whit3", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "NIEFART ROKU", clips: [
+        { name: "Barto", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "AKCJA ROKU", clips: [
+        { name: "Barto", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "CYTAT ROKU", clips: [
+        { name: "Marek", url: "https://www.youtube-nocookie.com/embed/YqM991wa2Gk" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "RAGE ROKU", clips: [
+        { name: "D4xan", url: "https://www.youtube-nocookie.com/embed/AFtFitdM1RQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "UCIĘTY KLIP", clips: [
+        { name: "Barto", url: "https://www.youtube-nocookie.com/embed/ZxxlekB8iCE" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "ZWROT AKCJI", clips: [
+        { name: "Rozczarowany", url: "https://www.youtube-nocookie.com/embed/OA7s96OOKVU" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "ZGRANIE ROKU", clips: [
+        { name: "Rendi i D4xan", url: "https://www.youtube-nocookie.com/embed/PCaQey4vO6U" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "MOMENT RADOŚCI", clips: [
+        { name: "Whit3", url: "https://www.youtube-nocookie.com/embed/3DUA1Eidp-U" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "GADKA SZMATKA", clips: [
+        { name: "Whit3 i Lit3r", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "AFERA ROKU", clips: [
+        { name: "Barto", url: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]},
+      { title: "KLIP ROKU", clips: [
+        { name: "Barto i Rambx", url: "https://www.youtube-nocookie.com/embed/ijBwtAIiJnk" },
+        { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
+        { name: "Klip 5", url: "https://www.youtube-nocookie.com/embed/fJ9rUzIMcZQ" },
+        { name: "Klip 6", url: "https://www.youtube-nocookie.com/embed/9bZkp7q19f0" },
+        { name: "Klip 7", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
+        { name: "Klip 8", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
+        { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
+      ]}
+    ];
+ 
+    let currentIndex = 0;
+    let views = [];
+    const totalCategories = CATEGORIES.length;
+ 
+    // ===== Stan głosowania =====
+    let votes = {};            // { indeksKategorii: indeksKlipu }
+    let boostCategory = null;  // kategoria z dodatkowym +1 punktem
+    let submitted = false;
+    const STORAGE_KEY = 'klipyRoku2026';
+ 
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ votes, boostCategory, submitted })); } catch (e) {}
+    }
+ 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        votes = d.votes || {};
+        boostCategory = (d.boostCategory === undefined) ? null : d.boostCategory;
+        submitted = !!d.submitted;
+      } catch (e) {}
+    }
+ 
+    function refreshStartButton() {
+      document.querySelector('.btn-start').textContent = submitted ? 'Zobacz swoje głosy' : 'Rozpocznij Głosowanie';
+    }
+ 
+    function isImageClip(clip) {
+      return clip.type === 'image' || /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(clip.url);
+    }
+ 
+    function getThumb(clip) {
+      if (isImageClip(clip)) return clip.url;
+      const m = clip.url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/);
+      return m ? `https://img.youtube.com/vi/${m[1]}/mqdefault.jpg` : '';
+    }
+ 
+    function buildCategories() {
+      const container = document.getElementById('categories-container');
+      container.innerHTML = '';
+ 
+      CATEGORIES.forEach((cat, idx) => {
+        const section = document.createElement('section');
+        section.className = 'category-view' + (idx === 0 ? ' active' : '');
+        section.setAttribute('data-title', cat.title);
+ 
+        cat.clips.forEach((clip, i) => {
+          const card = document.createElement('div');
+          card.className = 'nominee-card';
+          card.style.setProperty('--i', i);
+ 
+          // KLIKNIĘCIE W KARTĘ = ZAZNACZENIE (ale nie w przycisk powiększania)
+          card.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-expand')) return;
+            selectCard(card, idx, i);
+          });
+ 
+          const isImage = clip.type === 'image' ||
+            /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(clip.url);
+ 
+          const media = isImage
+            ? `<img src="${clip.url}" alt="${clip.name}">`
+            : `<iframe src="${clip.url}" allowfullscreen allow="encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
+ 
+          card.innerHTML = `
+            <div class="video-container">
+              ${media}
+            </div>
+            <div class="card-footer">
+              <span class="nominee-name">${clip.name}</span>
+              <div class="footer-actions">
+                <span class="vote-badge">WYBIERZ</span>
+                <button class="btn-expand" title="Powiększ na cały ekran" type="button"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.5V1.5h3M7.5 1.5h3v3M10.5 7.5v3h-3M4.5 10.5h-3v-3"/></svg></button>
+              </div>
+            </div>
+          `;
+ 
+          // PRZYWRÓCENIE ZAZNACZENIA (gdy użytkownik wraca do kategorii)
+          if (votes[idx] === i) {
+            card.classList.add('selected');
+            card.querySelector('.vote-badge').innerText = '✔ TWÓJ GŁOS';
+          }
+ 
+          // PODPIĘCIE PRZYCISKU POWIĘKSZANIA (bezpiecznie, bez inline onclick)
+          const expandBtn = card.querySelector('.btn-expand');
+          expandBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            openOverlay(clip.url, clip.name, isImage);
+          });
+ 
+          section.appendChild(card);
+        });
+ 
+        container.appendChild(section);
+      });
+ 
+      views = document.querySelectorAll('.category-view');
+    }
+ 
+    function startVoting() {
+      document.getElementById('home-screen').style.display = 'none';
+      buildCategories();
+      currentIndex = 0;
+      if (submitted) { showSummary(); return; }
+      document.getElementById('voting-screen').style.display = 'flex';
+      updateUI();
+    }
+ 
+    function goToHome() {
+      document.getElementById('voting-screen').style.display = 'none';
+      document.getElementById('summary-screen').style.display = 'none';
+      document.getElementById('home-screen').style.display = 'flex';
+    }
+ 
+    function navigateCategory(step) {
+      if (step === 1 && currentIndex === totalCategories - 1) {
+        showSummary();
+        return;
+      }
+ 
+      currentIndex += step;
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex >= totalCategories) currentIndex = totalCategories - 1;
+      updateUI(step);
+    }
+ 
+    function updateUI(dir = 0) {
+      if (!views.length) return;
+ 
+      views.forEach((view, idx) => {
+        view.classList.remove('dir-next', 'dir-prev');
+        if (idx === currentIndex) {
+          if (dir !== 0) view.classList.add(dir > 0 ? 'dir-next' : 'dir-prev');
+          view.classList.add('active');
+ 
+          const titleEl = document.getElementById('display-category-title');
+          titleEl.innerText = view.getAttribute('data-title');
+ 
+          const splash = document.getElementById('category-splash');
+          splash.textContent = view.getAttribute('data-title');
+          splash.classList.remove('show');
+          void splash.offsetWidth; // restart animacji
+          splash.classList.add('show');
+        } else {
+          view.classList.remove('active');
+        }
+      });
+ 
+      document.getElementById('stepper-text').innerText = `${currentIndex + 1} / ${totalCategories}`;
+      document.getElementById('prev-btn').disabled = (currentIndex === 0);
+      document.getElementById('next-btn').innerText = (currentIndex === totalCategories - 1) ? 'ZAKOŃCZ GŁOSOWANIE ✔' : 'NASTĘPNA KATEGORIA ▶';
+ 
+      const ticksContainer = document.getElementById('stepper-ticks');
+      if (ticksContainer.children.length !== totalCategories) {
+        ticksContainer.innerHTML = '';
+        for (let i = 0; i < totalCategories; i++) {
+          const tick = document.createElement('div');
+          tick.className = 'tick';
+          tick.appendChild(document.createElement('i'));
+          ticksContainer.appendChild(tick);
+        }
+        void ticksContainer.offsetWidth; // pozwala animować pierwsze wypełnienie
+      }
+      Array.from(ticksContainer.children).forEach((tick, i) => {
+        tick.classList.toggle('active', i <= currentIndex);
+        tick.classList.toggle('current', i === currentIndex);
+      });
+    }
+ 
+    // ===== Podsumowanie głosów i podbicie kategorii =====
+    function showSummary() {
+      document.getElementById('home-screen').style.display = 'none';
+      document.getElementById('voting-screen').style.display = 'none';
+      document.getElementById('summary-screen').style.display = 'flex';
+      renderSummary({ animate: true });
+    }
+ 
+    function backToVoting() {
+      submitted = false;
+      saveState();
+      refreshStartButton();
+      document.getElementById('summary-screen').style.display = 'none';
+      document.getElementById('voting-screen').style.display = 'flex';
+      updateUI();
+    }
+ 
+    function voteInCategory(idx) {
+      if (submitted) return;
+      currentIndex = idx;
+      document.getElementById('summary-screen').style.display = 'none';
+      document.getElementById('voting-screen').style.display = 'flex';
+      updateUI();
+    }
+ 
+    function toggleBoost(idx) {
+      if (submitted) return;
+      const turnedOn = (boostCategory !== idx);
+      boostCategory = turnedOn ? idx : null;
+      saveState();
+      renderSummary({ pop: turnedOn ? idx : null });
+    }
+ 
+    function renderSummary(opts = {}) {
+      const list = document.getElementById('summary-list');
+      list.innerHTML = '';
+      list.classList.toggle('enter', !!opts.animate);
+      let voted = 0;
+ 
+      CATEGORIES.forEach((cat, idx) => {
+        const clipIdx = votes[idx];
+        const clip = (clipIdx !== undefined) ? cat.clips[clipIdx] : null;
+        if (clip) voted++;
+        const isBoost = !!clip && boostCategory === idx;
+ 
+        const card = document.createElement('div');
+        card.className = 'summary-card' + (clip ? '' : ' empty') + (isBoost ? ' boosted' : '') + (opts.pop === idx ? ' pop' : '');
+        card.style.setProperty('--i', idx);
+ 
+        const thumb = document.createElement('div');
+        thumb.className = 'sc-thumb';
+        if (clip) {
+          const t = getThumb(clip);
+          if (t) thumb.style.backgroundImage = `url("${t}")`;
+          else thumb.textContent = '▶';
+        } else {
+          thumb.textContent = '—';
+        }
+        const tag = document.createElement('span');
+        tag.className = 'sc-cat';
+        tag.textContent = cat.title;
+        thumb.appendChild(tag);
+        if (isBoost) {
+          const ribbon = document.createElement('span');
+          ribbon.className = 'sc-ribbon';
+          ribbon.textContent = '★ +1 BONUS';
+          thumb.appendChild(ribbon);
+        }
+ 
+        const body = document.createElement('div');
+        body.className = 'sc-body';
+        const pick = document.createElement('div');
+        pick.className = 'sc-pick';
+        pick.textContent = clip ? clip.name : 'Nie oddano głosu';
+        body.appendChild(pick);
+        if (clip) {
+          const pts = document.createElement('div');
+          pts.className = 'sc-pts';
+          pts.textContent = isBoost ? '2 PKT' : '1 PKT';
+          body.appendChild(pts);
+        }
+ 
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-boost';
+        btn.disabled = submitted;
+        if (clip) {
+          btn.textContent = isBoost ? '★ PODBITE +1' : '☆ PODBIJ +1';
+          btn.addEventListener('click', () => toggleBoost(idx));
+        } else {
+          btn.textContent = 'ZAGŁOSUJ W TEJ KATEGORII';
+          btn.addEventListener('click', () => voteInCategory(idx));
+        }
+ 
+        card.appendChild(thumb);
+        card.appendChild(body);
+        card.appendChild(btn);
+        list.appendChild(card);
+      });
+ 
+      const hasBoost = boostCategory !== null && votes[boostCategory] !== undefined;
+      document.getElementById('stat-votes').textContent = `${voted} / ${totalCategories}`;
+      document.getElementById('stat-points').textContent = voted + (hasBoost ? 1 : 0);
+      document.getElementById('stat-boost').textContent = hasBoost ? CATEGORIES[boostCategory].title : 'NIE WYBRANO';
+ 
+      const status = document.getElementById('summary-status');
+      status.textContent = submitted ? '✔ Głosy zatwierdzone. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory';
+      status.className = submitted ? 'done' : '';
+      document.getElementById('submit-btn').textContent = submitted ? 'EDYTUJ GŁOSY' : 'ZATWIERDŹ GŁOSY ✔';
+    }
+ 
+    function submitVotes() {
+      if (submitted) { backToVoting(); return; }
+ 
+      const voted = Object.keys(votes).length;
+      const hasBoost = boostCategory !== null && votes[boostCategory] !== undefined;
+      const warnings = [];
+      if (voted < totalCategories) warnings.push(`Nie zagłosowano w ${totalCategories - voted} kategoriach.`);
+      if (voted > 0 && !hasBoost) warnings.push('Nie wykorzystano podbicia +1.');
+      if (warnings.length && !confirm(warnings.join('\n') + '\n\nZatwierdzić mimo to?')) return;
+ 
+      submitted = true;
+      saveState();
+      refreshStartButton();
+      renderSummary();
+    }
+ 
+    function playSelectAnimation(card) {
+      card.classList.remove('flash');
+      void card.offsetWidth; // restart animacji
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 800);
+    }
+ 
+    function selectCard(cardElement, catIdx, clipIdx) {
+      const currentGrid = views[currentIndex];
+      currentGrid.querySelectorAll('.nominee-card').forEach(card => {
+        card.classList.remove('selected');
+        const badge = card.querySelector('.vote-badge');
+        if (badge) badge.innerText = 'WYBIERZ';
+      });
+      const alreadyChosen = (votes[catIdx] === clipIdx);
+      cardElement.classList.add('selected');
+      votes[catIdx] = clipIdx;
+      saveState();
+      if (!alreadyChosen) playSelectAnimation(cardElement);
+      const activeBadge = cardElement.querySelector('.vote-badge');
+      if (activeBadge) activeBadge.innerText = '✔ TWÓJ GŁOS';
+    }
+ 
+    function openOverlay(url, name, isImage) {
+      const overlay = document.getElementById('media-overlay');
+      const mediaBox = document.getElementById('overlay-media');
+      document.getElementById('overlay-title').innerText = name;
+ 
+      mediaBox.innerHTML = isImage
+        ? `<img src="${url}" alt="${name}">`
+        : `<iframe src="${url}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+ 
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+ 
+    function closeOverlay() {
+      const overlay = document.getElementById('media-overlay');
+      const mediaBox = document.getElementById('overlay-media');
+      mediaBox.innerHTML = '';
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+ 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeOverlay();
+    });
+ 
+    loadState();
+    refreshStartButton();
+  </script>
+</body>
+</html>
+ 
