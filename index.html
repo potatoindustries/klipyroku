@@ -530,7 +530,7 @@
       box-shadow: 0 0 8px rgba(243, 229, 171, 0.6);
     }
  
-    /* ===== Animacja przejścia: napis kategorii na środku -> fade in kafelków ===== */
+    /* ===== Animacja przejścia ===== */
     .voting-body { position: relative; }
  
     #category-splash {
@@ -824,7 +824,7 @@
       .summary-card.pop { animation: none !important; }
     }
  
-    /* ===== Zasłona kafelków (odsłaniana kliknięciem) ===== */
+    /* ===== Zasłona kafelków ===== */
     .tile-cover {
       position: absolute;
       inset: 0;
@@ -1040,6 +1040,91 @@
  
     .res-recent { font-size: 12px; color: #c9c1b3; line-height: 1.9; }
     .res-recent span { color: #a89f91; }
+ 
+    /* ===== Lista głosujących (panel admina) ===== */
+    .voters-card {
+      margin-top: 18px;
+      background: #0f0d0a;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+ 
+    .voters-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+ 
+    .voters-table th {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #a89f91;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+ 
+    .voters-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e8e2d5;
+      vertical-align: middle;
+    }
+ 
+    .voters-table tr:last-child td { border-bottom: none; }
+ 
+    .voter-id {
+      font-family: 'Montserrat', monospace;
+      font-size: 11px;
+      color: #a89f91;
+      white-space: nowrap;
+    }
+ 
+    .voter-name {
+      font-weight: 700;
+      color: #f3e5ab;
+    }
+ 
+    .voter-date {
+      font-size: 11px;
+      color: #a89f91;
+      white-space: nowrap;
+    }
+ 
+    .btn-delete-vote {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 100, 100, 0.5);
+      border-radius: 6px;
+      color: #ff9a9a;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+ 
+    .btn-delete-vote:hover:not(:disabled) {
+      background: rgba(255, 100, 100, 0.15);
+      border-color: #ff6b6b;
+    }
+ 
+    .btn-delete-vote:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+ 
+    @media (max-width: 700px) {
+      .voters-table th:nth-child(1),
+      .voters-table td:nth-child(1) { display: none; }
+      .voters-table th:nth-child(4),
+      .voters-table td:nth-child(4) { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1164,6 +1249,7 @@
         <div class="summary-stats" id="admin-stats"></div>
         <p class="admin-note" id="admin-note"></p>
         <div id="admin-results"></div>
+        <div id="admin-voters"></div>
       </div>
     </div>
   </div>
@@ -1426,8 +1512,8 @@
     const totalCategories = CATEGORIES.length;
  
     // ===== Stan głosowania =====
-    let votes = {};            // { indeksKategorii: indeksKlipu }
-    let boostCategory = null;  // kategoria z dodatkowym +1 punktem
+    let votes = {};
+    let boostCategory = null;
     let submitted = false;
     const STORAGE_KEY = 'klipyRoku2026';
  
@@ -1463,7 +1549,7 @@
     // ===== Logowanie przez Discord =====
     const USER_KEY = STORAGE_KEY + ':user';
     const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
-    let currentUser = null;   // { id, name, username, avatar }
+    let currentUser = null;
  
     function stateKey() {
       return STORAGE_KEY + ':' + (currentUser ? currentUser.id : 'guest');
@@ -1911,6 +1997,104 @@
       });
       rc.appendChild(list);
       box.appendChild(rc);
+ 
+      // ===== Lista wszystkich głosujących z możliwością usunięcia =====
+      renderVotersList(data);
+    }
+ 
+    function renderVotersList(data) {
+      const container = document.getElementById('admin-voters');
+      container.innerHTML = '';
+      if (!data || !data.votes) return;
+ 
+      const entries = Object.entries(data.votes)
+        .filter(([id, e]) => Array.isArray(e))
+        .sort((a, b) => (b[1][3] || 0) - (a[1][3] || 0));
+ 
+      const card = document.createElement('div');
+      card.className = 'voters-card';
+      const title = document.createElement('div');
+      title.className = 'res-title';
+      title.textContent = 'WSZYSCY GŁOSUJĄCY (' + entries.length + ')';
+      card.appendChild(title);
+ 
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'res-recent';
+        empty.textContent = 'Brak głosów do wyświetlenia.';
+        card.appendChild(empty);
+        container.appendChild(card);
+        return;
+      }
+ 
+      const table = document.createElement('table');
+      table.className = 'voters-table';
+ 
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      ['ID Discord', 'Nazwa', 'Data głosu', 'Akcja'].forEach(h => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+ 
+      const tbody = document.createElement('tbody');
+      entries.forEach(([id, e]) => {
+        const tr = document.createElement('tr');
+ 
+        const tdId = document.createElement('td');
+        tdId.className = 'voter-id';
+        tdId.textContent = id;
+        tr.appendChild(tdId);
+ 
+        const tdName = document.createElement('td');
+        tdName.className = 'voter-name';
+        tdName.textContent = e[0] || '—';
+        tr.appendChild(tdName);
+ 
+        const tdDate = document.createElement('td');
+        tdDate.className = 'voter-date';
+        tdDate.textContent = new Date((e[3] || 0) * 1000).toLocaleString('pl-PL');
+        tr.appendChild(tdDate);
+ 
+        const tdAction = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-delete-vote';
+        delBtn.textContent = '🗑 USUŃ GŁOS';
+        delBtn.title = 'Usuń głos użytkownika ' + (e[0] || id);
+        delBtn.addEventListener('click', () => deleteVote(id, e[0] || id));
+        tdAction.appendChild(delBtn);
+        tr.appendChild(tdAction);
+ 
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+ 
+      card.appendChild(table);
+      container.appendChild(card);
+    }
+ 
+    async function deleteVote(userId, displayName) {
+      if (!isAdmin() || !JSONBIN_CONFIGURED) return;
+      if (!confirm('Usunąć głos użytkownika "' + displayName + '" (ID: ' + userId + ')?\n\nTej operacji nie można cofnąć.')) return;
+ 
+      try {
+        const data = await binRead(0);
+        if (!data.votes || !(userId in data.votes)) {
+          setAdminNote('Nie znaleziono głosu tego użytkownika.', true);
+          return;
+        }
+        delete data.votes[userId];
+        await binWrite(data);
+        adminData = data;
+        setAdminNote('', false);
+        renderAdmin();
+      } catch (e) {
+        setAdminNote('Nie udało się usunąć głosu. ' + describeBinError(e), true);
+      }
     }
  
     async function toggleVotingClosed() {
@@ -2213,7 +2397,6 @@
       status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + (JSONBIN_CONFIGURED ? '' : ' (tylko lokalnie)') + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
       status.className = submitted ? 'done' : '';
  
-      // Po zatwierdzeniu: brak możliwości edycji
       const submitBtn = document.getElementById('submit-btn');
       submitBtn.textContent = submitted ? '✔ GŁOSY ZATWIERDZONE' : 'ZATWIERDŹ GŁOSY ✔';
       submitBtn.disabled = submitted;
@@ -2225,14 +2408,13 @@
         hintText.innerHTML = 'Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).';
       }
  
-      // Zablokuj przyciski podbicia po zatwierdzeniu
       if (submitted) {
         list.querySelectorAll('.btn-boost').forEach(b => { b.disabled = true; });
       }
     }
  
     async function submitVotes() {
-      if (submitted) return;  // brak edycji po zatwierdzeniu
+      if (submitted) return;
       if (!currentUser) { goToHome(); requireLogin(); return; }
  
       const voted = Object.keys(votes).length;
