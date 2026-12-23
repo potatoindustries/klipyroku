@@ -813,7 +813,7 @@
  
     .summary-card.pop { animation: boostGlow 0.5s ease-out; }
  
-    #summary-status { font-size: 12px; color: #a89f91; text-align: center; }
+    #summary-status { max-width: 46%; font-size: 12px; line-height: 1.4; color: #a89f91; text-align: center; }
     #summary-status.done { color: #f3e5ab; font-weight: 700; }
  
     @media (max-width: 700px) {
@@ -1648,13 +1648,33 @@
       return d;
     }
  
+    async function throwBinError(res) {
+      let body = '';
+      try { body = await res.text(); } catch (e) {}
+      const err = new Error('JSONBin HTTP ' + res.status + ' ' + body);
+      err.status = res.status;
+      err.body = body;
+      throw err;
+    }
+ 
+    // Zamienia błąd z JSONBin na krótką wskazówkę, co poprawić
+    function describeBinError(e) {
+      console.error('Błąd JSONBin:', e);
+      if (e && e.status === 401 || e && e.status === 403) return 'JSONBin odrzucił klucz (' + e.status + '). Sprawdź JSONBIN_KEY, nagłówek JSONBIN_KEY_HEADER i uprawnienia klucza (Read + Update dla tego bina).';
+      if (e && e.status === 404) return 'Nie znaleziono bina (404). Sprawdź JSONBIN_BIN_ID.';
+      if (e && e.status === 422) return 'JSONBin odrzucił dane (422). Bin musi zawierać poprawny JSON, np. {"votes":{},"closed":false}.';
+      if (e && e.status === 429) return 'Limit zapytań JSONBin został wyczerpany (429).';
+      if (e && e.status) return 'Błąd JSONBin (' + e.status + ').';
+      return 'Brak połączenia z JSONBin (sieć, blokada reklam/rozszerzenie albo CORS). Szczegóły w konsoli (F12).';
+    }
+ 
     async function binRead(minAgeMs = 0) {
       if (binCache.data && minAgeMs > 0 && Date.now() - binCache.at < minAgeMs) return binCache.data;
       binRequestCount++;
       const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
         headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
       });
-      if (!res.ok) throw new Error('JSONBin HTTP ' + res.status);
+      if (!res.ok) await throwBinError(res);
       let data = await res.json();
       if (data && data.record && !data.votes) data = data.record;
       data = normalizeBin(data);
@@ -1669,7 +1689,7 @@
         headers: { 'Content-Type': 'application/json', [JSONBIN_KEY_HEADER]: JSONBIN_KEY },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error('JSONBin HTTP ' + res.status);
+      if (!res.ok) await throwBinError(res);
       binCache = { data, at: Date.now() };
     }
  
@@ -1766,7 +1786,7 @@
         setAdminNote('', false);
         renderAdmin();
       } catch (e) {
-        setAdminNote('Nie udało się pobrać danych z JSONBin (zły klucz albo wyczerpany limit zapytań).', true);
+        setAdminNote('Nie udało się pobrać danych z JSONBin. ' + describeBinError(e), true);
       } finally {
         adminBusy = false;
       }
@@ -1917,7 +1937,7 @@
         setAdminNote('', false);
         renderAdmin();
       } catch (e) {
-        setAdminNote('Nie udało się zmienić statusu głosowania.', true);
+        setAdminNote('Nie udało się zmienić statusu głosowania. ' + describeBinError(e), true);
       }
     }
  
@@ -2114,7 +2134,7 @@
       document.getElementById('summary-screen').style.display = 'flex';
       renderSummary({ animate: true });
     }
- 
+
     function backToVoting() {
       submitted = false;
       saveState();
@@ -2123,7 +2143,7 @@
       document.getElementById('voting-screen').style.display = 'flex';
       updateUI();
     }
- 
+
     function voteInCategory(idx) {
       if (submitted) return;
       currentIndex = idx;
@@ -2131,7 +2151,7 @@
       document.getElementById('voting-screen').style.display = 'flex';
       updateUI();
     }
- 
+
     function toggleBoost(idx) {
       if (submitted) return;
       const turnedOn = (boostCategory !== idx);
@@ -2139,23 +2159,23 @@
       saveState();
       renderSummary({ pop: turnedOn ? idx : null });
     }
- 
+
     function renderSummary(opts = {}) {
       const list = document.getElementById('summary-list');
       list.innerHTML = '';
       list.classList.toggle('enter', !!opts.animate);
       let voted = 0;
- 
+
       CATEGORIES.forEach((cat, idx) => {
         const clipIdx = votes[idx];
         const clip = (clipIdx !== undefined) ? cat.clips[clipIdx] : null;
         if (clip) voted++;
         const isBoost = !!clip && boostCategory === idx;
- 
+
         const card = document.createElement('div');
         card.className = 'summary-card' + (clip ? '' : ' empty') + (isBoost ? ' boosted' : '') + (opts.pop === idx ? ' pop' : '');
         card.style.setProperty('--i', idx);
- 
+
         const thumb = document.createElement('div');
         thumb.className = 'sc-thumb';
         if (clip) {
@@ -2175,7 +2195,7 @@
           ribbon.textContent = '★ +1 BONUS';
           thumb.appendChild(ribbon);
         }
- 
+
         const body = document.createElement('div');
         body.className = 'sc-body';
         const pick = document.createElement('div');
@@ -2188,7 +2208,7 @@
           pts.textContent = isBoost ? '2 PKT' : '1 PKT';
           body.appendChild(pts);
         }
- 
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-boost';
@@ -2200,7 +2220,7 @@
           btn.textContent = 'ZAGŁOSUJ W TEJ KATEGORII';
           btn.addEventListener('click', () => voteInCategory(idx));
         }
- 
+
         card.appendChild(thumb);
         card.appendChild(body);
         card.appendChild(btn);
@@ -2253,7 +2273,7 @@
         refreshStartButton();
         renderSummary();
       } catch (e) {
-        status.textContent = 'Nie udało się zapisać głosów. Spróbuj ponownie za chwilę.';
+        status.textContent = 'Nie udało się zapisać głosów. ' + describeBinError(e);
       } finally {
         btn.disabled = false;
       }
