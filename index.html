@@ -268,13 +268,13 @@
     }
  
     .video-container img {
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  width: 100% !important;
-  height: auto !important;
-  object-fit: contain;
-}
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain;
+    }
  
     .footer-actions {
       display: flex;
@@ -1445,13 +1445,7 @@
     }
  
     // ===== Logowanie przez Discord =====
-    // Wymaga aplikacji w Discord Developer Portal (https://discord.com/developers/applications):
-    //  1. OAuth2 -> Redirects: dodaj dokładnie adres tej strony (np. https://twojadomena.pl/plebiscyt.html)
-    //  2. Skopiuj "Client ID" i wklej poniżej.
-    // Używany jest przepływ "implicit grant" (scope: identify) - działa bez serwera, ale NIE zabezpiecza głosów.
     const DISCORD_CLIENT_ID = '1585239380400935027';
-    // Zostaw puste, aby użyć adresu bieżącej strony. Gdy Discord zgłasza "Invalid OAuth2 redirect_uri",
-    // wpisz tu DOKŁADNIE ten sam adres, który dodałeś w Developer Portal (OAuth2 -> Redirects).
     const DISCORD_REDIRECT_URI_OVERRIDE = '';
     const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
     const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
@@ -1547,7 +1541,6 @@
         return;
       }
       console.info('Adres przekierowania wysyłany do Discorda:', DISCORD_REDIRECT_URI);
-      // Diagnostyka: otwórz stronę z "?debug" w adresie, aby zobaczyć dokładny adres przed przejściem do Discorda
       if (new URLSearchParams(location.search).has('debug') &&
           !confirm('Adres przekierowania wysyłany do Discorda:\n\n' + DISCORD_REDIRECT_URI + '\n\nMusi być identyczny z adresem w Developer Portal (OAuth2 -> Redirects). Kontynuować?')) {
         return;
@@ -1582,7 +1575,6 @@
       renderAuth();
     }
  
-    // Po powrocie z Discorda token jest w adresie (#access_token=...). Pobieramy profil i od razu czyścimy adres.
     async function handleDiscordCallback() {
       if (!location.hash.includes('access_token')) return;
       const p = new URLSearchParams(location.hash.slice(1));
@@ -1623,21 +1615,17 @@
     }
  
     // ===== Zapis i liczenie głosów (JSONBin) =====
-    // KONFIGURACJA - te dane są w kodzie strony, więc każdy, kto otworzy źródło strony, może je zobaczyć!
-    //  1. Na jsonbin.io utwórz bin z zawartością: {"votes":{},"closed":false}
-    //  2. Skopiuj Bin ID.
-    //  3. W API Keys utwórz Access Key z uprawnieniami Read + Update tylko do tego bina (NIE używaj Master Key).
-    //  4. ADMIN_IDS: ID kont Discord z dostępem do panelu (Discord: Ustawienia -> Zaawansowane -> Tryb dewelopera,
-    //     potem prawy klik na profilu -> Kopiuj ID użytkownika). Swoje ID zobaczysz też po najechaniu na nazwę po zalogowaniu.
+    // ⚠️ KONFIGURACJA — WAŻNE:
+    //   Używamy Master Key z nagłówkiem X-Master-Key (działa od razu, ale jest widoczny w kodzie).
+    //   Jeśli chcesz ograniczyć uprawnienia, utwórz Access Key z uprawnieniami Read + Update
+    //   i zmień poniżej JSONBIN_KEY_HEADER na 'X-Access-Key' oraz JSONBIN_KEY na wartość Access Key.
+    //   NIGDY nie mieszaj: Master Key zawsze z X-Master-Key, Access Key zawsze z X-Access-Key.
     const JSONBIN_BIN_ID = '6b2ba2b227a63f3294d5c9cd';
     const JSONBIN_KEY = '$2a$10$wSuLKDQTtMqNPHdhalfOQ.NLOrLnl4bKSr0rRFyAY4K1FLR3HHO3i';
-    const JSONBIN_KEY_HEADER = '$2a$10$VFtgNmL.5pzxU7LAqwOqCeA8yWLkRAtsnuJhNoi0DUJXaFgsIDpfa';   // wpisz 'X-Master-Key', jeśli użyjesz Master Key
+    const JSONBIN_KEY_HEADER = 'X-Master-Key';   // Master Key -> X-Master-Key
     const ADMIN_IDS = [];                        // np. ['123456789012345678']
     const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
  
-    // Format w binie (kompaktowy, żeby zmieścić się w limicie rozmiaru):
-    // { "closed": false, "votes": { "<idDiscord>": ["Nazwa", "3a0-...", indeksPodbitejKategorii, czasUnix] } }
-    // UWAGA: głos zapisuje numer klipu w kategorii - nie zmieniaj kolejności klipów po starcie głosowania.
     let binRequestCount = 0;
     let binCache = { data: null, at: 0 };
  
@@ -1657,13 +1645,16 @@
       throw err;
     }
  
-    // Zamienia błąd z JSONBin na krótką wskazówkę, co poprawić
     function describeBinError(e) {
       console.error('Błąd JSONBin:', e);
-      if (e && e.status === 401 || e && e.status === 403) return 'JSONBin odrzucił klucz (' + e.status + '). Aktualny nagłówek: ' + JSONBIN_KEY_HEADER + '. Sprawdź, czy klucz jest pełny (zaczyna się od $2a$10$), czy pasuje do nagłówka (Access Key = X-Access-Key, Master Key = X-Master-Key) i czy ma uprawnienia Read + Update.';
+      if (e && (e.status === 401 || e.status === 403)) {
+        return 'JSONBin odrzucił klucz (' + e.status + '). Sprawdź: (1) czy JSONBIN_KEY to pełny klucz, ' +
+               '(2) czy nagłówek pasuje do typu klucza (Master -> X-Master-Key, Access -> X-Access-Key), ' +
+               '(3) czy Access Key ma uprawnienia Read + Update dla tego Bina.';
+      }
       if (e && e.status === 404) return 'Nie znaleziono bina (404). Sprawdź JSONBIN_BIN_ID.';
       if (e && e.status === 422) return 'JSONBin odrzucił dane (422). Bin musi zawierać poprawny JSON, np. {"votes":{},"closed":false}.';
-      if (e && e.status === 429) return 'Limit zapytań JSONBin został wyczerpany (429).';
+      if (e && e.status === 429) return 'Limit zapytań JSONBin został wyczerpany (429). Spróbuj za chwilę.';
       if (e && e.status) return 'Błąd JSONBin (' + e.status + ').';
       return 'Brak połączenia z JSONBin (sieć, blokada reklam/rozszerzenie albo CORS). Szczegóły w konsoli (F12).';
     }
@@ -1671,8 +1662,8 @@
     async function binRead(minAgeMs = 0) {
       if (binCache.data && minAgeMs > 0 && Date.now() - binCache.at < minAgeMs) return binCache.data;
       binRequestCount++;
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID.trim()}/latest`, {
-        headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY.trim(), 'X-Bin-Meta': 'false' }
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+        headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
       });
       if (!res.ok) await throwBinError(res);
       let data = await res.json();
@@ -1684,14 +1675,36 @@
  
     async function binWrite(data) {
       binRequestCount++;
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID.trim()}`, {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json', [JSONBIN_KEY_HEADER]: JSONBIN_KEY.trim() },
+        headers: {
+          'Content-Type': 'application/json',
+          [JSONBIN_KEY_HEADER]: JSONBIN_KEY
+        },
         body: JSON.stringify(data)
       });
       if (!res.ok) await throwBinError(res);
       binCache = { data, at: Date.now() };
     }
+ 
+    // Funkcja diagnostyczna — wywołaj w konsoli: testJsonBin()
+    async function testJsonBin() {
+      console.log('=== TEST JSONBIN ===');
+      console.log('BIN_ID:', JSONBIN_BIN_ID);
+      console.log('HEADER:', JSONBIN_KEY_HEADER);
+      console.log('KEY (pierwsze 12 znaków):', JSONBIN_KEY ? JSONBIN_KEY.slice(0, 12) + '...' : 'BRAK');
+      try {
+        const data = await binRead(0);
+        console.log('✅ Odczyt OK. Zawartość:', data);
+        const testData = { ...data, _test: Date.now() };
+        await binWrite(testData);
+        console.log('✅ Zapis OK.');
+      } catch (e) {
+        console.error('❌ Błąd:', e);
+        console.error('Podpowiedź:', describeBinError(e));
+      }
+    }
+    window.testJsonBin = testJsonBin;
  
     function encodeEntry() {
       let vs = '';
@@ -1713,8 +1726,6 @@
     }
  
     // ===== Panel admina =====
-    // Oszczędzanie zapytań: brak odpytywania, dopóki panel jest zamknięty; pauza przy ukrytej karcie
-    // i po 5 min bez aktywności; domyślnie odświeżanie co 1 min; głosujący robią tylko 1 odczyt + 1 zapis.
     let adminTimer = null;
     let adminData = null;
     let adminBusy = false;
@@ -1782,7 +1793,7 @@
       adminBusy = true;
       if (manual) adminLastActivity = Date.now();
       try {
-        adminData = await binRead(manual ? 3000 : 0);   // ręczne odświeżanie częściej niż co 3 s korzysta z cache
+        adminData = await binRead(manual ? 3000 : 0);
         setAdminNote('', false);
         renderAdmin();
       } catch (e) {
@@ -1952,13 +1963,13 @@
     }
  
     // ===== Odsłanianie kafelków =====
-    const revealed = new Set();   // klucze "kategoria:klip" odsłoniętych kafelków
+    const revealed = new Set();
  
     function revealCard(card, catIdx, clipIdx) {
       revealed.add(catIdx + ':' + clipIdx);
       card.classList.add('revealed');
       const f = card.querySelector('iframe');
-      if (f && !f.getAttribute('src')) f.src = f.dataset.src; // film ładuje się dopiero po odsłonięciu
+      if (f && !f.getAttribute('src')) f.src = f.dataset.src;
     }
  
     function buildCategories() {
@@ -1975,7 +1986,6 @@
           card.className = 'nominee-card';
           card.style.setProperty('--i', i);
  
-          // KLIKNIĘCIE W KARTĘ = ZAZNACZENIE (ale nie w przycisk powiększania)
           card.addEventListener('click', function(e) {
             if (e.target.closest('.btn-expand')) return;
             if (!card.classList.contains('revealed')) { revealCard(card, idx, i); return; }
@@ -2002,20 +2012,17 @@
             </div>
           `;
  
-          // ZASŁONA: kafelek jest zakryty, dopóki użytkownik go nie odsłoni
           const cover = document.createElement('div');
           cover.className = 'tile-cover';
           cover.innerHTML = `<span class="cover-num">${i + 1}</span><span class="cover-hint">KLIKNIJ, ABY ODSŁONIĆ</span>`;
           card.appendChild(cover);
           if (revealed.has(idx + ':' + i) || votes[idx] === i) card.classList.add('revealed');
  
-          // PRZYWRÓCENIE ZAZNACZENIA (gdy użytkownik wraca do kategorii)
           if (votes[idx] === i) {
             card.classList.add('selected');
             card.querySelector('.vote-badge').innerText = '✔ TWÓJ GŁOS';
           }
  
-          // PODPIĘCIE PRZYCISKU POWIĘKSZANIA (bezpiecznie, bez inline onclick)
           const expandBtn = card.querySelector('.btn-expand');
           expandBtn.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -2063,8 +2070,6 @@
       updateUI(step);
     }
  
-    // ===== Zatrzymywanie filmów poza aktywną kategorią =====
-    // Aktywna kategoria ładuje filmy, pozostałe dostają "czyste" ramki bez src (odtwarzanie się kończy).
     function setVideosActive(view, on) {
       view.querySelectorAll('iframe').forEach(f => {
         if (on) {
@@ -2097,7 +2102,7 @@
           const splash = document.getElementById('category-splash');
           splash.textContent = view.getAttribute('data-title');
           splash.classList.remove('show');
-          void splash.offsetWidth; // restart animacji
+          void splash.offsetWidth;
           splash.classList.add('show');
         } else {
           view.classList.remove('active');
@@ -2118,7 +2123,7 @@
           tick.appendChild(document.createElement('i'));
           ticksContainer.appendChild(tick);
         }
-        void ticksContainer.offsetWidth; // pozwala animować pierwsze wypełnienie
+        void ticksContainer.offsetWidth;
       }
       Array.from(ticksContainer.children).forEach((tick, i) => {
         tick.classList.toggle('active', i <= currentIndex);
@@ -2260,13 +2265,13 @@
  
       try {
         if (JSONBIN_CONFIGURED) {
-          const data = await binRead(0);                 // 1 odczyt (świeże dane, żeby nie nadpisać cudzych głosów)
+          const data = await binRead(0);
           if (data.closed) {
             status.textContent = 'Głosowanie zostało zamknięte. Nie można już zapisać głosów.';
             return;
           }
-          data.votes[currentUser.id] = encodeEntry();    // jedno konto = jeden wpis (ponowne zatwierdzenie go nadpisuje)
-          await binWrite(data);                          // 1 zapis
+          data.votes[currentUser.id] = encodeEntry();
+          await binWrite(data);
         }
         submitted = true;
         saveState();
@@ -2281,7 +2286,7 @@
  
     function playSelectAnimation(card) {
       card.classList.remove('flash');
-      void card.offsetWidth; // restart animacji
+      void card.offsetWidth;
       card.classList.add('flash');
       setTimeout(() => card.classList.remove('flash'), 800);
     }
@@ -2332,4 +2337,3 @@
   </script>
 </body>
 </html>
- 
