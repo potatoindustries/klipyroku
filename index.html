@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klipy Roku 2026 - Plebiscyt</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23d4af37'>K</text></svg>">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -411,7 +412,6 @@
     }
  
     .card-footer .footer-actions { pointer-events: auto; }
- 
  
     .nominee-name {
       font-size: 12px;
@@ -1126,6 +1126,57 @@
       .voters-table th:nth-child(4),
       .voters-table td:nth-child(4) { display: none; }
     }
+
+    /* ===== Kod głosu awaryjnego ===== */
+    #offline-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    #offline-box h3 {
+      font-family: 'Cinzel', serif;
+      color: #f3e5ab;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    #offline-box p {
+      font-size: 12px;
+      color: #c9c1b3;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    #offline-code {
+      width: 100%;
+      height: 70px;
+      background: #0a0a0a;
+      color: #f3e5ab;
+      border: 1px solid #4a3f2b;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      resize: none;
+      margin-bottom: 10px;
+    }
+    .btn-copy-code {
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      color: #0a0a0a;
+      border: none;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1211,6 +1262,12 @@
           <p class="summary-hint" id="summary-hint-text">Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).</p>
         </div>
         <div id="summary-list"></div>
+        <div id="offline-box">
+          <h3>KOD GŁOSU AWARYJNEGO</h3>
+          <p>Nie udało się połączyć z serwerem JSONBin z tej sieci (nawet przez proxy). Skopiuj poniższy kod i wyślij go administratorowi — zostanie dopisany ręcznie.</p>
+          <textarea id="offline-code" readonly></textarea>
+          <button type="button" class="btn-copy-code" onclick="copyOfflineCode()">SKOPIUJ KOD GŁOSU</button>
+        </div>
       </div>
     </div>
  
@@ -1244,6 +1301,7 @@
           </label>
           <button class="admin-btn" id="admin-close-btn" onclick="toggleVotingClosed()">ZAMKNIJ GŁOSOWANIE</button>
           <button class="admin-btn" onclick="downloadResults()">POBIERZ JSON</button>
+          <button class="admin-btn" onclick="importVotePrompt()">IMPORTUJ GŁOS</button>
         </div>
         <div class="summary-stats" id="admin-stats"></div>
         <p class="admin-note" id="admin-note"></p>
@@ -1282,6 +1340,11 @@
     const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
     const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
  
+    // Pomocnicze obrazy SVG dla wygasłych linków Discord (404)
+    const SVG_HYTALE = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='34' text-anchor='middle' dominant-baseline='middle'>Serwer Hytale</text></svg>");
+    const SVG_AFRYKA = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='34' text-anchor='middle' dominant-baseline='middle'>Afryka 2</text></svg>");
+    const SVG_KATARZYNA = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Katarzyna Siemaszko</text></svg>");
+
     const CATEGORIES = [
       { title: "GRA ROKU", clips: [
         { name: "Counter Strike 2", type: "image", url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/6328493f4cc4a8fb83e1149be1cac5a7823fe588/capsule_616x353.jpg?t=1793054556" },
@@ -1305,7 +1368,6 @@
         { name: "usun wiadomosc", url: "https://media.discordapp.net/attachments/958074431547265104/1492596865504509972/image-43.gif?ex=6b2cbfe7&is=6b2b6e67&hm=9fc302dbdc995b7c0409b88b2caf16f175e9c2cf3b9f39533c93140997ebd65e" },
         { name: "GOD BLESS LUBATÓWKA", url: "https://media.discordapp.net/attachments/1355838738680512607/1472215481938345994/26FB6A0D-65BC-4551-BB5C-05E34B43C90B.gif?ex=6b2c6e43&is=6b2b1cc3&hm=61296475e3840bf83251b9296f9a272181c491277a10205941c049909a615d82" },
         { name: "Ja pytałem", url: "https://media.discordapp.net/attachments/1356735821738414142/1544423743445799022/4787_1.gif?ex=6b2cc4f2&is=6b2b7372&hm=9616866af5bdc2c4f994b3693b4ec809877ee24807f23e06248249ac7cb54b44" },
- 
       ]},
   
       { title: "GRA ROBLOX ROKU", clips: [
@@ -1320,13 +1382,12 @@
         { name: "MotoLegends", url: "https://i.ytimg.com/vi/oB15-rZ35Ic/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFj7jqjWBA0xpj2RKLcl0yhZKhMw" }
       ]},
       { title: "EVENT ROKU", clips: [
-        { name: "Serwer Hytale", url: "https://media.discordapp.net/attachments/1047141661307842691/1462896030352670720/hytale-headline.png?ex=6b298218&is=6b283098&hm=96de267042b25e906b381b2aac226715cf4574089b9cf2de4c6904f572273db9&format=webp&quality=lossless" },
+        { name: "Serwer Hytale", type: "image", url: SVG_HYTALE },
         { name: "Turniej Dirt Rally (R5)", url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690790/6d317578533817d4d786cd0209d13786a5ec7177/ss_6d317578533817d4d786cd0209d13786a5ec7177.1920x1080.jpg?t=1789553676" },
-        { name: "Afryka 2", url: "https://media.discordapp.net/attachments/1047141661307842691/1471911358386798728/Afryka_2_okadka.png?ex=6b2958c6&is=6b280746&hm=8452a580c97c166be0dfce94b1c2200fb2a52c96bbef0d723ae4f062fc285e09&format=webp&quality=lossless" },
+        { name: "Afryka 2", type: "image", url: SVG_AFRYKA },
         { name: "Showmatch CS 1.6", url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10/0000000132.1920x1080.jpg?t=1745368572" },
         { name: "Turniej Dirt Rally (Grupa A)", url: "https://cdnb.artstation.com/p/assets/images/images/023/995/733/large/magesh-kumar-legacy-01.jpg?1580984236" },
         { name: "Serwer Minecraft", url: "https://img.youtube.com/vi/KzOSB4FebK4/maxresdefault.jpg" },
- 
       ]},
       { title: "CHAOS ROKU", clips: [
         { name: "D4xan", url: "https://www.youtube.com/embed/ajDySgcW81c?si=dRh31sJl5474tR3d" },
@@ -1362,7 +1423,7 @@
         { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
       ]},
       { title: "TERAZ RODZINA", clips: [
-        { name: "Katarzyna Siemaszko", url: "https://discord.com/channels/@me/1356534862361788452/1584220856089972830" },
+        { name: "Katarzyna Siemaszko", type: "image", url: SVG_KATARZYNA },
         { name: "Klip 2", url: "https://www.youtube-nocookie.com/embed/3JZ_D3ELwOQ" },
         { name: "Klip 3", url: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso" },
         { name: "Klip 4", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" },
@@ -1713,24 +1774,25 @@
       if (currentUser) syncVoteStateFromServer();
     }
  
-    // ===== CENTRALNY MENEDŻER ZAPYTAŃ DO JSONBIN =====
-    // Wszystkie zapytania przechodzą przez ten obiekt:
-    //  - współdzielony cache z TTL (domyślnie 5 s)
-    //  - deduplikacja równoległych żądań (inFlight)
-    //  - rate-limiting (min. odstęp między zapytaniami)
-    //  - backoff przy błędzie 429
-    //  - osobny TTL dla syncVoteStateFromServer (10 s)
+    // ===== CENTRALNY MENEDŻER ZAPYTAŃ DO JSONBIN + PROXY AWARYJNE =====
+    const PROXY_BUILDERS = [
+      { name: 'corsproxy.io', supportsWrite: true, build: url => 'https://corsproxy.io/?url=' + encodeURIComponent(url) },
+      { name: 'test.cors.workers.dev', supportsWrite: true, build: url => 'https://test.cors.workers.dev/?' + url },
+      { name: 'thingproxy', supportsWrite: true, build: url => 'https://thingproxy.freeboard.io/fetch/' + url },
+      { name: 'allorigins', supportsWrite: false, build: url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url) }
+    ];
+
     const BinManager = {
       cache: { data: null, at: 0 },
-      inFlight: null,          // Promise trwającego odczytu
-      lastRequestAt: 0,        // timestamp ostatniego zapytania (dowolnego typu)
-      minIntervalMs: 1000,     // minimalny odstęp między zapytaniami
-      backoffUntil: 0,         // timestamp końca backoffu (po 429)
-      requestCount: 0,         // licznik zapytań w tej sesji
-      defaultTTL: 5000,        // 5 s domyślny TTL cache
-      syncTTL: 10000,          // 10 s TTL dla syncVoteStateFromServer
+      inFlight: null,
+      lastRequestAt: 0,
+      minIntervalMs: 1000,
+      backoffUntil: 0,
+      requestCount: 0,
+      defaultTTL: 5000,
+      syncTTL: 10000,
+      activeProxyIndex: -1, // -1 = bezpośrednio
 
-      // Sprawdza, czy można teraz wysłać zapytanie (rate-limit + backoff)
       canRequest() {
         const now = Date.now();
         if (now < this.backoffUntil) return false;
@@ -1738,7 +1800,6 @@
         return true;
       },
 
-      // Czeka, aż będzie można wysłać zapytanie
       async waitForSlot() {
         const now = Date.now();
         if (now < this.backoffUntil) {
@@ -1750,37 +1811,68 @@
         }
       },
 
-      // Odczyt z cache lub z JSONBin (z deduplikacją)
+      async requestWithProxyFallback(url, options, isRead) {
+        const candidates = [];
+        if (this.activeProxyIndex >= 0) {
+          const p = PROXY_BUILDERS[this.activeProxyIndex];
+          if (p && (isRead || p.supportsWrite)) {
+            candidates.push({ index: this.activeProxyIndex, url: p.build(url) });
+          }
+        }
+        candidates.push({ index: -1, url });
+
+        for (let i = 0; i < PROXY_BUILDERS.length; i++) {
+          const p = PROXY_BUILDERS[i];
+          if (i === this.activeProxyIndex) continue;
+          if (!isRead && !p.supportsWrite) continue;
+          candidates.push({ index: i, url: p.build(url) });
+        }
+
+        let lastErr = null;
+        for (const cand of candidates) {
+          try {
+            const res = await fetch(cand.url, options);
+            if (cand.index >= 0 && this.activeProxyIndex !== cand.index) {
+              this.activeProxyIndex = cand.index;
+              console.info('JSONBin: połączono przez proxy awaryjne (' + PROXY_BUILDERS[cand.index].name + ').');
+            }
+            return res;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new TypeError('Failed to fetch');
+      },
+
       async read(ttlMs = this.defaultTTL, forceFresh = false) {
         if (!JSONBIN_CONFIGURED) throw new Error('JSONBin nie skonfigurowany');
         const now = Date.now();
         if (!forceFresh && this.cache.data && (now - this.cache.at) < ttlMs) {
           return this.cache.data;
         }
-        // Deduplikacja: jeśli trwa odczyt, dołącz do niego
         if (this.inFlight) return this.inFlight;
 
         this.inFlight = (async () => {
           try {
             await this.waitForSlot();
             if (!this.canRequest()) {
-              // Po backoffie nadal nie można — użyj cache jeśli jest
               if (this.cache.data) return this.cache.data;
               throw new Error('Rate limit — poczekaj chwilę');
             }
             this.requestCount++;
             this.lastRequestAt = Date.now();
-            const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+            const directUrl = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+            const res = await this.requestWithProxyFallback(directUrl, {
               headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
-            });
+            }, true);
             if (res.status === 429) {
-              // Backoff: 10 s po pierwszym 429, podwajany przy kolejnych
-              const backoff = 10000;
-              this.backoffUntil = Date.now() + backoff;
+              this.backoffUntil = Date.now() + 10000;
               await throwBinError(res);
             }
             if (!res.ok) await throwBinError(res);
-            let data = await res.json();
+            const text = await res.text();
+            let data;
+            try { data = JSON.parse(text); } catch (e) { throw new Error('Nieprawidłowa odpowiedź JSON: ' + text.slice(0, 120)); }
             if (data && data.record && !data.votes) data = data.record;
             data = normalizeBin(data);
             this.cache = { data, at: Date.now() };
@@ -1792,26 +1884,25 @@
         return this.inFlight;
       },
 
-      // Zapis (PUT) — zawsze świeży, czyści cache po sukcesie
       async write(data) {
         if (!JSONBIN_CONFIGURED) throw new Error('JSONBin nie skonfigurowany');
         await this.waitForSlot();
         this.requestCount++;
         this.lastRequestAt = Date.now();
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+        const directUrl = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+        const res = await this.requestWithProxyFallback(directUrl, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
             [JSONBIN_KEY_HEADER]: JSONBIN_KEY
           },
           body: JSON.stringify(data)
-        });
+        }, false);
         if (!res.ok) await throwBinError(res);
         this.cache = { data, at: Date.now() };
         return data;
       },
 
-      // Unieważnia cache (np. po usunięciu głosu)
       invalidate() {
         this.cache = { data: null, at: 0 };
       }
@@ -1833,14 +1924,17 @@
       throw err;
     }
  
-function describeBinError(e) {
-  console.error('Błąd JSONBin:', e);
-  if (e && e.status === 401) return 'Klucz JSONBin nieprawidłowy lub wygasły (401).';
-  if (e && e.status === 403) return 'Klucz JSONBin nie ma uprawnień do tego Bina (403).';
-  if (e && e.status === 404) return 'Nie znaleziono Bina (404).';
-  if (e && e.status === 429) return 'Limit zapytań JSONBin wyczerpany (429).';
-  return 'Błąd sieci lub połączenia (sprawdź proxy/rozszerzenia). Szczegóły w konsoli.';
-}
+    function describeBinError(e) {
+      console.error('Błąd JSONBin:', e);
+      if (e && e.status === 401) return 'Klucz JSONBin nieprawidłowy lub wygasły (401).';
+      if (e && e.status === 403) return 'Klucz JSONBin nie ma uprawnień do tego Bina (403).';
+      if (e && e.status === 404) return 'Nie znaleziono Bina (404).';
+      if (e && e.status === 429) return 'Limit zapytań JSONBin wyczerpany (429).';
+      if (e && /ERR_ADDRESS_UNREACHABLE|Failed to fetch|NetworkError/i.test(String(e.message || e))) {
+        return 'Brak połączenia z JSONBin (ERR_ADDRESS_UNREACHABLE — sieć/router blokuje api.jsonbin.io, a proxy awaryjne też zawiodło). Wyeksportuj kod głosu lub zmień sieć/DNS/IPv6.';
+      }
+      return 'Błąd sieci lub połączenia (sprawdź proxy/rozszerzenia). Szczegóły w konsoli.';
+    }
  
     // ===== Weryfikacja stanu głosu po stronie serwera =====
     async function syncVoteStateFromServer() {
@@ -1864,9 +1958,6 @@ function describeBinError(e) {
     }
  
     // ===== Zapis i liczenie głosów =====
-    // (BinManager jest zdefiniowany wyżej — używamy go wszędzie)
-    let binRequestCount = 0;   // alias dla kompatybilności z panelem admina
- 
     function encodeEntry() {
       let vs = '';
       for (let i = 0; i < totalCategories; i++) {
@@ -1874,6 +1965,41 @@ function describeBinError(e) {
       }
       const boost = (boostCategory !== null && votes[boostCategory] !== undefined) ? boostCategory : -1;
       return [String(currentUser.name).slice(0, 24), vs, boost, Math.floor(Date.now() / 1000)];
+    }
+
+    function encodeVoteCode() {
+      if (!currentUser) return '';
+      const payload = {
+        id: currentUser.id,
+        name: currentUser.name,
+        entry: encodeEntry()
+      };
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function showOfflineVoteCode() {
+      if (!currentUser) return;
+      const code = encodeVoteCode();
+      const box = document.getElementById('offline-box');
+      const area = document.getElementById('offline-code');
+      if (!box || !area) return;
+      area.value = code;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+    }
+
+    function copyOfflineCode() {
+      const area = document.getElementById('offline-code');
+      if (!area) return;
+      area.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(area.value).catch(() => {});
+      }
+      alert('Kod głosu skopiowany do schowka. Wyślij go administratorowi.');
     }
  
     function requireLogin() {
@@ -1945,7 +2071,6 @@ function describeBinError(e) {
  
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && adminVisible() && adminInterval > 0) {
-        // Odśwież, jeśli cache jest starszy niż interwał
         if (Date.now() - BinManager.cache.at > adminInterval * 1000) {
           refreshAdmin(false);
         }
@@ -1957,8 +2082,6 @@ function describeBinError(e) {
       adminBusy = true;
       if (manual) adminLastActivity = Date.now();
       try {
-        // Ręczne odświeżanie: 3 s TTL (żeby nie spamować przy szybkim klikaniu)
-        // Automatyczne: 0 s TTL (świeże dane, ale z rate-limitem 1 s)
         adminData = await BinManager.read(manual ? 3000 : 0, manual ? false : true);
         setAdminNote('', false);
         renderAdmin();
@@ -1966,6 +2089,33 @@ function describeBinError(e) {
         setAdminNote('Nie udało się pobrać danych z JSONBin. ' + describeBinError(e), true);
       } finally {
         adminBusy = false;
+      }
+    }
+
+    async function importVotePrompt() {
+      if (!isAdmin() || !JSONBIN_CONFIGURED) return;
+      const raw = prompt('Wklej kod głosu od użytkownika (Base64 lub JSON):');
+      if (!raw) return;
+      try {
+        let obj;
+        try {
+          const decoded = decodeURIComponent(escape(atob(raw.trim())));
+          obj = JSON.parse(decoded);
+        } catch (e) {
+          obj = JSON.parse(raw);
+        }
+        const uid = String(obj.id || (obj.u && obj.u.id) || '');
+        const entry = obj.entry || obj.e || obj;
+        const uname = obj.name || (obj.u && obj.u.name) || (Array.isArray(entry) && entry[0]) || 'Nieznany';
+        if (!uid || !Array.isArray(entry)) throw new Error('Nieprawidłowy format kodu głosu.');
+        const data = await BinManager.read(0, true);
+        data.votes[uid] = entry;
+        await BinManager.write(data);
+        adminData = data;
+        setAdminNote('Zaimportowano głos: ' + uname + ' (' + uid + ').', false);
+        renderAdmin();
+      } catch (err) {
+        setAdminNote('Nie udało się zaimportować głosu: ' + err.message, true);
       }
     }
  
@@ -2181,7 +2331,6 @@ function describeBinError(e) {
       if (!confirm('Usunąć głos użytkownika "' + displayName + '" (ID: ' + userId + ')?\n\nTej operacji nie można cofnąć.')) return;
  
       try {
-        // Świeży odczyt (forceFresh), żeby nie nadpisać cudzych zmian
         const data = await BinManager.read(0, true);
         if (!data.votes || !(userId in data.votes)) {
           setAdminNote('Nie znaleziono głosu tego użytkownika.', true);
@@ -2401,6 +2550,8 @@ function describeBinError(e) {
       document.getElementById('home-screen').style.display = 'none';
       document.getElementById('voting-screen').style.display = 'none';
       document.getElementById('summary-screen').style.display = 'flex';
+      const offline = document.getElementById('offline-box');
+      if (offline) offline.style.display = 'none';
       renderSummary({ animate: true });
     }
  
@@ -2534,7 +2685,6 @@ function describeBinError(e) {
  
       try {
         if (JSONBIN_CONFIGURED) {
-          // Świeży odczyt (forceFresh), żeby nie nadpisać cudzych głosów
           const data = await BinManager.read(0, true);
           if (data.closed) {
             status.textContent = 'Głosowanie zostało zamknięte. Nie można już zapisać głosów.';
@@ -2550,7 +2700,9 @@ function describeBinError(e) {
         renderSummary();
       } catch (e) {
         status.textContent = 'Nie udało się zapisać głosów. ' + describeBinError(e);
+        status.className = 'error';
         btn.disabled = false;
+        showOfflineVoteCode();
       }
     }
  
