@@ -570,7 +570,6 @@
       to   { opacity: 1; }
     }
  
-    /* backwards: kafelki są niewidoczne w czasie opóźnienia, a po animacji działa normalny hover */
     .category-view.active .nominee-card {
       animation: tileFadeIn 1s ease-out backwards;
       animation-delay: calc(1s + var(--i, 0) * 40ms);
@@ -581,7 +580,7 @@
       .category-view.active .nominee-card { animation: none !important; }
     }
  
-    /* ===== Animacja wyboru klipu (subtelne złote podświetlenie) ===== */
+    /* ===== Animacja wyboru klipu ===== */
     .nominee-card::after {
       content: '';
       position: absolute;
@@ -593,7 +592,6 @@
       transition: box-shadow 0.3s ease;
     }
  
-    /* zaznaczony kafelek: jedna jednolita złota ramka + cienka ciemna linia od strony obrazu */
     .nominee-card.selected::after,
     .nominee-card.selected:hover::after {
       box-shadow: inset 0 0 0 5px #d4af37, inset 0 0 0 6px rgba(0, 0, 0, 0.55);
@@ -1113,7 +1111,7 @@
  
   <div id="summary-screen">
     <header class="voting-header">
-      <button class="btn-back-home" onclick="backToVoting()">◀ WRÓĆ DO GŁOSOWANIA</button>
+      <button class="btn-back-home" id="summary-back-btn" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
       <h1 class="category-title">TWOJE GŁOSY</h1>
       <div class="mini-logo">KLIPY ROKU 2026</div>
     </header>
@@ -1126,7 +1124,7 @@
             <div class="stat"><span class="stat-val" id="stat-points">0</span><span class="stat-label">PUNKTY</span></div>
             <div class="stat stat-boost"><span class="stat-val" id="stat-boost">—</span><span class="stat-label">PODBITA KATEGORIA</span></div>
           </div>
-          <p class="summary-hint">Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).</p>
+          <p class="summary-hint" id="summary-hint-text">Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).</p>
         </div>
         <div id="summary-list"></div>
       </div>
@@ -1180,7 +1178,25 @@
     </div>
   </div>
  
+  <!-- Konfiguracja z wrażliwymi danymi (musi być przed głównym skryptem) -->
+  <script src="config.js"></script>
+ 
   <script>
+    // ===== Wczytanie konfiguracji z config.js =====
+    const CFG = window.APP_CONFIG || {};
+    if (!CFG.JSONBIN_BIN_ID || !CFG.JSONBIN_KEY) {
+      console.error('Brak konfiguracji APP_CONFIG. Upewnij się, że plik config.js jest załadowany.');
+    }
+    const JSONBIN_BIN_ID = CFG.JSONBIN_BIN_ID || '';
+    const JSONBIN_KEY = CFG.JSONBIN_KEY || '';
+    const JSONBIN_KEY_HEADER = CFG.JSONBIN_KEY_HEADER || 'X-Master-Key';
+    const ADMIN_IDS = Array.isArray(CFG.ADMIN_IDS) ? CFG.ADMIN_IDS : [];
+    const DISCORD_CLIENT_ID = CFG.DISCORD_CLIENT_ID || '';
+    const DISCORD_REDIRECT_URI_OVERRIDE = CFG.DISCORD_REDIRECT_URI_OVERRIDE || '';
+    const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
+    const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
+    const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
+ 
     const CATEGORIES = [
       { title: "GRA ROKU", clips: [
         { name: "Counter Strike 2", type: "image", url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/6328493f4cc4a8fb83e1149be1cac5a7823fe588/capsule_616x353.jpg?t=1793054556" },
@@ -1445,10 +1461,6 @@
     }
  
     // ===== Logowanie przez Discord =====
-    const DISCORD_CLIENT_ID = '1585239380400935027';
-    const DISCORD_REDIRECT_URI_OVERRIDE = '';
-    const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
-    const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
     const USER_KEY = STORAGE_KEY + ':user';
     const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
     let currentUser = null;   // { id, name, username, avatar }
@@ -1529,7 +1541,7 @@
  
     function discordLogin() {
       if (!DISCORD_CONFIGURED) {
-        alert('Logowanie przez Discord nie jest jeszcze skonfigurowane.\n\nWpisz Client ID aplikacji Discord w stałej DISCORD_CLIENT_ID w kodzie strony.');
+        alert('Logowanie przez Discord nie jest jeszcze skonfigurowane.\n\nWpisz Client ID aplikacji Discord w pliku config.js.');
         return;
       }
       if (!/^https?:$/.test(location.protocol)) {
@@ -1537,7 +1549,7 @@
         return;
       }
       if (location.origin === 'null' && !DISCORD_REDIRECT_URI_OVERRIDE) {
-        alert('Nie da się ustalić adresu strony (otwarta w podglądzie lub z pliku). Otwórz ją z prawdziwego adresu http(s) albo wpisz adres w DISCORD_REDIRECT_URI_OVERRIDE.');
+        alert('Nie da się ustalić adresu strony (otwarta w podglądzie lub z pliku). Otwórz ją z prawdziwego adresu http(s) albo wpisz adres w DISCORD_REDIRECT_URI_OVERRIDE w config.js.');
         return;
       }
       console.info('Adres przekierowania wysyłany do Discorda:', DISCORD_REDIRECT_URI);
@@ -1615,17 +1627,6 @@
     }
  
     // ===== Zapis i liczenie głosów (JSONBin) =====
-    // ⚠️ KONFIGURACJA — WAŻNE:
-    //   Używamy Master Key z nagłówkiem X-Master-Key (działa od razu, ale jest widoczny w kodzie).
-    //   Jeśli chcesz ograniczyć uprawnienia, utwórz Access Key z uprawnieniami Read + Update
-    //   i zmień poniżej JSONBIN_KEY_HEADER na 'X-Access-Key' oraz JSONBIN_KEY na wartość Access Key.
-    //   NIGDY nie mieszaj: Master Key zawsze z X-Master-Key, Access Key zawsze z X-Access-Key.
-    const JSONBIN_BIN_ID = '6b2ba2b227a63f3294d5c9cd';
-    const JSONBIN_KEY = '$2a$10$wSuLKDQTtMqNPHdhalfOQ.NLOrLnl4bKSr0rRFyAY4K1FLR3HHO3i';
-    const JSONBIN_KEY_HEADER = 'X-Master-Key';   // Master Key -> X-Master-Key
-    const ADMIN_IDS = ['964495314239258725'];                        // np. ['123456789012345678']
-    const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
- 
     let binRequestCount = 0;
     let binCache = { data: null, at: 0 };
  
@@ -1648,12 +1649,10 @@
     function describeBinError(e) {
       console.error('Błąd JSONBin:', e);
       if (e && (e.status === 401 || e.status === 403)) {
-        return 'JSONBin odrzucił klucz (' + e.status + '). Sprawdź: (1) czy JSONBIN_KEY to pełny klucz, ' +
-               '(2) czy nagłówek pasuje do typu klucza (Master -> X-Master-Key, Access -> X-Access-Key), ' +
-               '(3) czy Access Key ma uprawnienia Read + Update dla tego Bina.';
+        return 'JSONBin odrzucił klucz (' + e.status + '). Sprawdź konfigurację w pliku config.js.';
       }
-      if (e && e.status === 404) return 'Nie znaleziono bina (404). Sprawdź JSONBIN_BIN_ID.';
-      if (e && e.status === 422) return 'JSONBin odrzucił dane (422). Bin musi zawierać poprawny JSON, np. {"votes":{},"closed":false}.';
+      if (e && e.status === 404) return 'Nie znaleziono bina (404). Sprawdź JSONBIN_BIN_ID w config.js.';
+      if (e && e.status === 422) return 'JSONBin odrzucił dane (422).';
       if (e && e.status === 429) return 'Limit zapytań JSONBin został wyczerpany (429). Spróbuj za chwilę.';
       if (e && e.status) return 'Błąd JSONBin (' + e.status + ').';
       return 'Brak połączenia z JSONBin (sieć, blokada reklam/rozszerzenie albo CORS). Szczegóły w konsoli (F12).';
@@ -1686,25 +1685,6 @@
       if (!res.ok) await throwBinError(res);
       binCache = { data, at: Date.now() };
     }
- 
-    // Funkcja diagnostyczna — wywołaj w konsoli: testJsonBin()
-    async function testJsonBin() {
-      console.log('=== TEST JSONBIN ===');
-      console.log('BIN_ID:', JSONBIN_BIN_ID);
-      console.log('HEADER:', JSONBIN_KEY_HEADER);
-      console.log('KEY (pierwsze 12 znaków):', JSONBIN_KEY ? JSONBIN_KEY.slice(0, 12) + '...' : 'BRAK');
-      try {
-        const data = await binRead(0);
-        console.log('✅ Odczyt OK. Zawartość:', data);
-        const testData = { ...data, _test: Date.now() };
-        await binWrite(testData);
-        console.log('✅ Zapis OK.');
-      } catch (e) {
-        console.error('❌ Błąd:', e);
-        console.error('Podpowiedź:', describeBinError(e));
-      }
-    }
-    window.testJsonBin = testJsonBin;
  
     function encodeEntry() {
       let vs = '';
@@ -1751,7 +1731,7 @@
       document.getElementById('admin-screen').style.display = 'flex';
       document.getElementById('admin-interval').value = String(adminInterval);
       if (!JSONBIN_CONFIGURED) {
-        setAdminNote('Brak konfiguracji JSONBin (JSONBIN_BIN_ID i JSONBIN_KEY w kodzie strony).', true);
+        setAdminNote('Brak konfiguracji JSONBin (sprawdź config.js).', true);
         return;
       }
       adminLastActivity = Date.now();
@@ -2140,15 +2120,6 @@
       renderSummary({ animate: true });
     }
  
-    function backToVoting() {
-      submitted = false;
-      saveState();
-      refreshStartButton();
-      document.getElementById('summary-screen').style.display = 'none';
-      document.getElementById('voting-screen').style.display = 'flex';
-      updateUI();
-    }
- 
     function voteInCategory(idx) {
       if (submitted) return;
       currentIndex = idx;
@@ -2241,11 +2212,27 @@
       const who = currentUser ? ' (' + currentUser.name + ')' : '';
       status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + (JSONBIN_CONFIGURED ? '' : ' (tylko lokalnie)') + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
       status.className = submitted ? 'done' : '';
-      document.getElementById('submit-btn').textContent = submitted ? 'EDYTUJ GŁOSY' : 'ZATWIERDŹ GŁOSY ✔';
+ 
+      // Po zatwierdzeniu: brak możliwości edycji
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.textContent = submitted ? '✔ GŁOSY ZATWIERDZONE' : 'ZATWIERDŹ GŁOSY ✔';
+      submitBtn.disabled = submitted;
+ 
+      const hintText = document.getElementById('summary-hint-text');
+      if (submitted) {
+        hintText.innerHTML = 'Twoje głosy zostały <strong>zatwierdzone</strong>. Nie można ich już zmienić.';
+      } else {
+        hintText.innerHTML = 'Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).';
+      }
+ 
+      // Zablokuj przyciski podbicia po zatwierdzeniu
+      if (submitted) {
+        list.querySelectorAll('.btn-boost').forEach(b => { b.disabled = true; });
+      }
     }
  
     async function submitVotes() {
-      if (submitted) { backToVoting(); return; }
+      if (submitted) return;  // brak edycji po zatwierdzeniu
       if (!currentUser) { goToHome(); requireLogin(); return; }
  
       const voted = Object.keys(votes).length;
@@ -2255,7 +2242,7 @@
       const warnings = [];
       if (voted < totalCategories) warnings.push(`Nie zagłosowano w ${totalCategories - voted} kategoriach.`);
       if (!hasBoost) warnings.push('Nie wykorzystano podbicia +1.');
-      if (warnings.length && !confirm(warnings.join('\n') + '\n\nZatwierdzić mimo to?')) return;
+      if (warnings.length && !confirm(warnings.join('\n') + '\n\nZatwierdzić mimo to? Później nie będzie można zmienić głosów.')) return;
  
       const btn = document.getElementById('submit-btn');
       const status = document.getElementById('summary-status');
@@ -2268,6 +2255,7 @@
           const data = await binRead(0);
           if (data.closed) {
             status.textContent = 'Głosowanie zostało zamknięte. Nie można już zapisać głosów.';
+            btn.disabled = false;
             return;
           }
           data.votes[currentUser.id] = encodeEntry();
@@ -2279,7 +2267,6 @@
         renderSummary();
       } catch (e) {
         status.textContent = 'Nie udało się zapisać głosów. ' + describeBinError(e);
-      } finally {
         btn.disabled = false;
       }
     }
@@ -2292,7 +2279,7 @@
     }
  
     function selectCard(cardElement, catIdx, clipIdx) {
-      if (!currentUser) return;
+      if (!currentUser || submitted) return;
       const currentGrid = views[currentIndex];
       currentGrid.querySelectorAll('.nominee-card').forEach(card => {
         card.classList.remove('selected');
