@@ -1,6 +1,4 @@
 // common.js — wspólne funkcje dla plebiscyt.html i admin.html
-// Zawiera: konfigurację, BinManager, logowanie Discord, pomocnicze funkcje.
-
 (function () {
   'use strict';
 
@@ -23,14 +21,25 @@
   let currentUser = null;
   try {
     const raw = localStorage.getItem(USER_KEY);
-    if (raw) currentUser = JSON.parse(raw);
-  } catch (e) {}
+    if (raw) {
+      const u = JSON.parse(raw);
+      // Walidacja: musi mieć id i name
+      if (u && typeof u === 'object' && u.id && u.name) {
+        currentUser = u;
+      } else {
+        // Nieprawidłowy obiekt — usuń z localStorage
+        localStorage.removeItem(USER_KEY);
+      }
+    }
+  } catch (e) {
+    try { localStorage.removeItem(USER_KEY); } catch (_) {}
+  }
 
   function getCurrentUser() { return currentUser; }
   function setCurrentUser(u) {
     currentUser = u;
     try {
-      if (u) localStorage.setItem(USER_KEY, JSON.stringify(u));
+      if (u && u.id && u.name) localStorage.setItem(USER_KEY, JSON.stringify(u));
       else localStorage.removeItem(USER_KEY);
     } catch (e) {}
   }
