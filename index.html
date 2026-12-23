@@ -880,15 +880,15 @@
     }
  
     /* ===== Logowanie przez Discord ===== */
-    .auth-box { display: flex; justify-content: center; margin-bottom: 18px; }
+    .auth-box { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
  
     .btn-discord {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 13px 26px;
-      background: #5865F2;
-      color: #ffffff;
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+      color: #0a0a0a;
       border: none;
       border-radius: 6px;
       font-family: inherit;
@@ -897,10 +897,10 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: box-shadow 0.2s ease;
     }
  
-    .btn-discord:hover { background: #4752c4; }
+    .btn-discord:hover { box-shadow: 0 0 18px rgba(212, 175, 55, 0.5); }
     .btn-discord svg { width: 22px; height: 22px; flex-shrink: 0; }
  
     .auth-chip {
@@ -934,6 +934,114 @@
     .auth-logout:hover { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
  
     .auth-hint { min-height: 18px; margin-top: 14px; font-size: 12px; font-weight: 700; color: #e8c872; }
+ 
+    .btn-admin {
+      padding: 10px 18px;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 20px;
+      color: #f3e5ab;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+ 
+    .btn-admin:hover { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
+ 
+    /* ===== Panel admina ===== */
+    #admin-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
+ 
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-bottom: 22px; }
+ 
+    .admin-btn {
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+      color: #0a0a0a;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease;
+    }
+ 
+    .admin-btn:hover:not(:disabled) { box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+    .admin-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+ 
+    .admin-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #a89f91;
+      text-transform: uppercase;
+    }
+ 
+    .admin-field select {
+      background: #241f17;
+      color: #f3e5ab;
+      border: 1px solid #4a3f2b;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+ 
+    .admin-note { text-align: center; min-height: 18px; margin: 6px 0 24px; font-size: 12px; color: #a89f91; }
+    .admin-note.error { color: #ff9a9a; }
+ 
+    #admin-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; }
+ 
+    .res-card {
+      background: #0f0d0a;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+ 
+    .res-title {
+      margin-bottom: 14px;
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #f3e5ab;
+      text-transform: uppercase;
+    }
+ 
+    .res-row { margin-bottom: 11px; }
+    .res-line { display: flex; align-items: baseline; gap: 10px; font-size: 13px; }
+    .res-rank { width: 20px; flex-shrink: 0; font-size: 11px; font-weight: 800; color: #a89f91; }
+ 
+    .res-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+      color: #e8e2d5;
+    }
+ 
+    .res-pts { font-weight: 800; color: #d4af37; }
+    .res-boost { margin-left: 6px; font-size: 10px; font-weight: 700; color: #a89f91; }
+ 
+    .res-bar { height: 6px; margin: 5px 0 0 30px; background: #2a251c; border-radius: 3px; overflow: hidden; }
+    .res-bar i { display: block; height: 100%; background: linear-gradient(90deg, #aa7c11, #d4af37); }
+ 
+    .res-row.lead .res-name { color: #ffffff; }
+    .res-row.lead .res-bar i { background: linear-gradient(90deg, #d4af37, #f3e5ab); }
+ 
+    .res-recent { font-size: 12px; color: #c9c1b3; line-height: 1.9; }
+    .res-recent span { color: #a89f91; }
   </style>
 </head>
 <body>
@@ -1029,6 +1137,37 @@
       <div id="summary-status"></div>
       <button class="btn-next-cat" id="submit-btn" onclick="submitVotes()">ZATWIERDŹ GŁOSY ✔</button>
     </footer>
+  </div>
+ 
+  <div id="admin-screen">
+    <header class="voting-header">
+      <button class="btn-back-home" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
+      <h1 class="category-title">PANEL ADMINA</h1>
+      <div class="mini-logo">KLIPY ROKU 2026</div>
+    </header>
+ 
+    <div class="summary-body">
+      <div class="summary-inner">
+        <div class="admin-toolbar">
+          <button class="admin-btn" onclick="refreshAdmin(true)">ODŚWIEŻ</button>
+          <label class="admin-field">Auto-odświeżanie
+            <select id="admin-interval" onchange="changeAdminInterval(this.value)">
+              <option value="0">Ręcznie</option>
+              <option value="15">co 15 s</option>
+              <option value="30">co 30 s</option>
+              <option value="60" selected>co 1 min</option>
+              <option value="120">co 2 min</option>
+              <option value="300">co 5 min</option>
+            </select>
+          </label>
+          <button class="admin-btn" id="admin-close-btn" onclick="toggleVotingClosed()">ZAMKNIJ GŁOSOWANIE</button>
+          <button class="admin-btn" onclick="downloadResults()">POBIERZ JSON</button>
+        </div>
+        <div class="summary-stats" id="admin-stats"></div>
+        <p class="admin-note" id="admin-note"></p>
+        <div id="admin-results"></div>
+      </div>
+    </div>
   </div>
  
   <div id="media-overlay" onclick="if(event.target===this) closeOverlay()">
@@ -1311,7 +1450,10 @@
     //  2. Skopiuj "Client ID" i wklej poniżej.
     // Używany jest przepływ "implicit grant" (scope: identify) - działa bez serwera, ale NIE zabezpiecza głosów.
     const DISCORD_CLIENT_ID = '1585239380400935027';
-    const DISCORD_REDIRECT_URI = location.origin + location.pathname;
+    // Zostaw puste, aby użyć adresu bieżącej strony. Gdy Discord zgłasza "Invalid OAuth2 redirect_uri",
+    // wpisz tu DOKŁADNIE ten sam adres, który dodałeś w Developer Portal (OAuth2 -> Redirects).
+    const DISCORD_REDIRECT_URI_OVERRIDE = '';
+    const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
     const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
     const USER_KEY = STORAGE_KEY + ':user';
     const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
@@ -1359,6 +1501,8 @@
         const strong = document.createElement('strong');
         strong.textContent = currentUser.name;
         name.appendChild(strong);
+        name.title = 'ID Discord: ' + currentUser.id;
+        console.info('Twoje ID Discord (do ADMIN_IDS):', currentUser.id);
  
         const out = document.createElement('button');
         out.type = 'button';
@@ -1370,11 +1514,20 @@
         chip.appendChild(name);
         chip.appendChild(out);
         box.appendChild(chip);
+ 
+        if (isAdmin()) {
+          const adm = document.createElement('button');
+          adm.type = 'button';
+          adm.className = 'btn-admin';
+          adm.textContent = 'PANEL ADMINA';
+          adm.addEventListener('click', showAdmin);
+          box.appendChild(adm);
+        }
       } else {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-discord';
-        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5h14a2 2 0 012 2v9a2 2 0 01-2 2h-6.5L9 21v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><circle cx="9" cy="11.5" r="1.7" fill="#5865F2"/><circle cx="15" cy="11.5" r="1.7" fill="#5865F2"/></svg><span>Zaloguj przez Discord</span>';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5h14a2 2 0 012 2v9a2 2 0 01-2 2h-6.5L9 21v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><circle cx="9" cy="11.5" r="1.7" fill="#d4af37"/><circle cx="15" cy="11.5" r="1.7" fill="#d4af37"/></svg><span>Zaloguj przez Discord</span>';
         btn.addEventListener('click', discordLogin);
         box.appendChild(btn);
       }
@@ -1387,6 +1540,16 @@
       }
       if (!/^https?:$/.test(location.protocol)) {
         alert('Discord wymaga, aby strona była otwarta z adresu http(s) (hosting lub localhost), a nie z pliku na dysku.');
+        return;
+      }
+      if (location.origin === 'null' && !DISCORD_REDIRECT_URI_OVERRIDE) {
+        alert('Nie da się ustalić adresu strony (otwarta w podglądzie lub z pliku). Otwórz ją z prawdziwego adresu http(s) albo wpisz adres w DISCORD_REDIRECT_URI_OVERRIDE.');
+        return;
+      }
+      console.info('Adres przekierowania wysyłany do Discorda:', DISCORD_REDIRECT_URI);
+      // Diagnostyka: otwórz stronę z "?debug" w adresie, aby zobaczyć dokładny adres przed przejściem do Discorda
+      if (new URLSearchParams(location.search).has('debug') &&
+          !confirm('Adres przekierowania wysyłany do Discorda:\n\n' + DISCORD_REDIRECT_URI + '\n\nMusi być identyczny z adresem w Developer Portal (OAuth2 -> Redirects). Kontynuować?')) {
         return;
       }
       const state = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
@@ -1457,6 +1620,315 @@
       refreshStartButton();
       renderAuth();
       await handleDiscordCallback();
+    }
+ 
+    // ===== Zapis i liczenie głosów (JSONBin) =====
+    // KONFIGURACJA - te dane są w kodzie strony, więc każdy, kto otworzy źródło strony, może je zobaczyć!
+    //  1. Na jsonbin.io utwórz bin z zawartością: {"votes":{},"closed":false}
+    //  2. Skopiuj Bin ID.
+    //  3. W API Keys utwórz Access Key z uprawnieniami Read + Update tylko do tego bina (NIE używaj Master Key).
+    //  4. ADMIN_IDS: ID kont Discord z dostępem do panelu (Discord: Ustawienia -> Zaawansowane -> Tryb dewelopera,
+    //     potem prawy klik na profilu -> Kopiuj ID użytkownika). Swoje ID zobaczysz też po najechaniu na nazwę po zalogowaniu.
+    const JSONBIN_BIN_ID = '6b2ba2b227a63f3294d5c9cd';
+    const JSONBIN_KEY = '$2a$10$wSuLKDQTtMqNPHdhalfOQ.NLOrLnl4bKSr0rRFyAY4K1FLR3HHO3i';
+    const JSONBIN_KEY_HEADER = 'X-Access-Key';   // wpisz 'X-Master-Key', jeśli użyjesz Master Key
+    const ADMIN_IDS = [];                        // np. ['123456789012345678']
+    const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
+ 
+    // Format w binie (kompaktowy, żeby zmieścić się w limicie rozmiaru):
+    // { "closed": false, "votes": { "<idDiscord>": ["Nazwa", "3a0-...", indeksPodbitejKategorii, czasUnix] } }
+    // UWAGA: głos zapisuje numer klipu w kategorii - nie zmieniaj kolejności klipów po starcie głosowania.
+    let binRequestCount = 0;
+    let binCache = { data: null, at: 0 };
+ 
+    function normalizeBin(d) {
+      d = (d && typeof d === 'object') ? d : {};
+      if (!d.votes || typeof d.votes !== 'object') d.votes = {};
+      d.closed = !!d.closed;
+      return d;
+    }
+ 
+    async function binRead(minAgeMs = 0) {
+      if (binCache.data && minAgeMs > 0 && Date.now() - binCache.at < minAgeMs) return binCache.data;
+      binRequestCount++;
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+        headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
+      });
+      if (!res.ok) throw new Error('JSONBin HTTP ' + res.status);
+      let data = await res.json();
+      if (data && data.record && !data.votes) data = data.record;
+      data = normalizeBin(data);
+      binCache = { data, at: Date.now() };
+      return data;
+    }
+ 
+    async function binWrite(data) {
+      binRequestCount++;
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', [JSONBIN_KEY_HEADER]: JSONBIN_KEY },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('JSONBin HTTP ' + res.status);
+      binCache = { data, at: Date.now() };
+    }
+ 
+    function encodeEntry() {
+      let vs = '';
+      for (let i = 0; i < totalCategories; i++) {
+        vs += (votes[i] === undefined) ? '-' : Number(votes[i]).toString(36);
+      }
+      const boost = (boostCategory !== null && votes[boostCategory] !== undefined) ? boostCategory : -1;
+      return [String(currentUser.name).slice(0, 24), vs, boost, Math.floor(Date.now() / 1000)];
+    }
+ 
+    function requireLogin() {
+      if (currentUser) return true;
+      showAuthHint(DISCORD_CONFIGURED ? 'Zaloguj się przez Discord, aby zagłosować.' : 'Logowanie przez Discord nie jest skonfigurowane.');
+      return false;
+    }
+ 
+    function isAdmin() {
+      return !!currentUser && ADMIN_IDS.map(String).includes(String(currentUser.id));
+    }
+ 
+    // ===== Panel admina =====
+    // Oszczędzanie zapytań: brak odpytywania, dopóki panel jest zamknięty; pauza przy ukrytej karcie
+    // i po 5 min bez aktywności; domyślnie odświeżanie co 1 min; głosujący robią tylko 1 odczyt + 1 zapis.
+    let adminTimer = null;
+    let adminData = null;
+    let adminBusy = false;
+    let adminInterval = 60;
+    let adminLastActivity = Date.now();
+ 
+    ['mousemove', 'keydown', 'click', 'touchstart'].forEach(ev =>
+      document.addEventListener(ev, () => { adminLastActivity = Date.now(); }, { passive: true }));
+ 
+    function adminVisible() {
+      return document.getElementById('admin-screen').style.display === 'flex';
+    }
+ 
+    function setAdminNote(text, isError) {
+      const n = document.getElementById('admin-note');
+      n.textContent = text || '';
+      n.className = 'admin-note' + (isError ? ' error' : '');
+    }
+ 
+    function showAdmin() {
+      if (!isAdmin()) return;
+      document.getElementById('home-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'flex';
+      document.getElementById('admin-interval').value = String(adminInterval);
+      if (!JSONBIN_CONFIGURED) {
+        setAdminNote('Brak konfiguracji JSONBin (JSONBIN_BIN_ID i JSONBIN_KEY w kodzie strony).', true);
+        return;
+      }
+      adminLastActivity = Date.now();
+      refreshAdmin(false);
+      startAdminPolling();
+    }
+ 
+    function stopAdminPolling() {
+      if (adminTimer) { clearInterval(adminTimer); adminTimer = null; }
+    }
+ 
+    function startAdminPolling() {
+      stopAdminPolling();
+      if (adminInterval > 0) adminTimer = setInterval(adminTick, adminInterval * 1000);
+    }
+ 
+    function changeAdminInterval(v) {
+      adminInterval = Number(v) || 0;
+      startAdminPolling();
+    }
+ 
+    function adminTick() {
+      if (document.hidden || !adminVisible()) return;
+      if (Date.now() - adminLastActivity > 5 * 60 * 1000) {
+        setAdminNote('Odświeżanie wstrzymane (brak aktywności) - wznowi się po ruchu myszką.', false);
+        return;
+      }
+      refreshAdmin(false);
+    }
+ 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && adminVisible() && adminInterval > 0 && Date.now() - binCache.at > adminInterval * 1000) {
+        refreshAdmin(false);
+      }
+    });
+ 
+    async function refreshAdmin(manual) {
+      if (!JSONBIN_CONFIGURED || adminBusy) return;
+      adminBusy = true;
+      if (manual) adminLastActivity = Date.now();
+      try {
+        adminData = await binRead(manual ? 3000 : 0);   // ręczne odświeżanie częściej niż co 3 s korzysta z cache
+        setAdminNote('', false);
+        renderAdmin();
+      } catch (e) {
+        setAdminNote('Nie udało się pobrać danych z JSONBin (zły klucz albo wyczerpany limit zapytań).', true);
+      } finally {
+        adminBusy = false;
+      }
+    }
+ 
+    function computeResults(data) {
+      const res = CATEGORIES.map(cat => ({ counts: cat.clips.map(() => 0), boosts: cat.clips.map(() => 0) }));
+      let voters = 0;
+      Object.values(data.votes).forEach(e => {
+        if (!Array.isArray(e) || typeof e[1] !== 'string') return;
+        voters++;
+        const vs = e[1];
+        const boost = Number(e[2]);
+        for (let i = 0; i < totalCategories; i++) {
+          const ch = vs[i];
+          if (!ch || ch === '-') continue;
+          const k = parseInt(ch, 36);
+          if (Number.isNaN(k) || k >= res[i].counts.length) continue;
+          res[i].counts[k]++;
+          if (boost === i) res[i].boosts[k]++;
+        }
+      });
+      return { res, voters };
+    }
+ 
+    function renderAdmin() {
+      const data = adminData;
+      const stats = document.getElementById('admin-stats');
+      const box = document.getElementById('admin-results');
+      stats.innerHTML = '';
+      box.innerHTML = '';
+      if (!data) return;
+ 
+      const { res, voters } = computeResults(data);
+ 
+      const addStat = (val, label) => {
+        const d = document.createElement('div');
+        d.className = 'stat';
+        const v = document.createElement('span');
+        v.className = 'stat-val';
+        v.textContent = val;
+        const l = document.createElement('span');
+        l.className = 'stat-label';
+        l.textContent = label;
+        d.appendChild(v);
+        d.appendChild(l);
+        stats.appendChild(d);
+      };
+      addStat(String(voters), 'GŁOSUJĄCYCH');
+      addStat(data.closed ? 'ZAMKNIĘTE' : 'OTWARTE', 'GŁOSOWANIE');
+      addStat(new Date(binCache.at).toLocaleTimeString('pl-PL'), 'OSTATNIE ODŚWIEŻENIE');
+      addStat(String(binRequestCount), 'ZAPYTANIA W TEJ SESJI');
+ 
+      document.getElementById('admin-close-btn').textContent = data.closed ? 'OTWÓRZ GŁOSOWANIE' : 'ZAMKNIJ GŁOSOWANIE';
+ 
+      CATEGORIES.forEach((cat, ci) => {
+        const items = cat.clips.map((clip, k) => ({
+          name: clip.name,
+          votes: res[ci].counts[k],
+          boosts: res[ci].boosts[k],
+          pts: res[ci].counts[k] + res[ci].boosts[k]
+        })).sort((a, b) => b.pts - a.pts);
+        const max = Math.max(1, items[0].pts);
+ 
+        const card = document.createElement('div');
+        card.className = 'res-card';
+        const title = document.createElement('div');
+        title.className = 'res-title';
+        title.textContent = cat.title;
+        card.appendChild(title);
+ 
+        items.forEach((it, idx) => {
+          const row = document.createElement('div');
+          row.className = 'res-row' + (idx === 0 && it.pts > 0 ? ' lead' : '');
+ 
+          const line = document.createElement('div');
+          line.className = 'res-line';
+          const rank = document.createElement('span');
+          rank.className = 'res-rank';
+          rank.textContent = (idx + 1) + '.';
+          const name = document.createElement('span');
+          name.className = 'res-name';
+          name.textContent = it.name;
+          const pts = document.createElement('span');
+          pts.className = 'res-pts';
+          pts.textContent = it.pts + ' pkt';
+          if (it.boosts > 0) {
+            const b = document.createElement('span');
+            b.className = 'res-boost';
+            b.textContent = '(' + it.votes + ' + ' + it.boosts + ' bonus)';
+            pts.appendChild(b);
+          }
+          line.appendChild(rank);
+          line.appendChild(name);
+          line.appendChild(pts);
+ 
+          const bar = document.createElement('div');
+          bar.className = 'res-bar';
+          const fill = document.createElement('i');
+          fill.style.width = (it.pts / max * 100) + '%';
+          bar.appendChild(fill);
+ 
+          row.appendChild(line);
+          row.appendChild(bar);
+          card.appendChild(row);
+        });
+ 
+        box.appendChild(card);
+      });
+ 
+      const recent = Object.values(data.votes)
+        .filter(e => Array.isArray(e))
+        .sort((a, b) => (b[3] || 0) - (a[3] || 0))
+        .slice(0, 8);
+      const rc = document.createElement('div');
+      rc.className = 'res-card';
+      const rt = document.createElement('div');
+      rt.className = 'res-title';
+      rt.textContent = 'OSTATNIE GŁOSY';
+      rc.appendChild(rt);
+      const list = document.createElement('div');
+      list.className = 'res-recent';
+      if (!recent.length) list.textContent = 'Nikt jeszcze nie zagłosował.';
+      recent.forEach(e => {
+        const line = document.createElement('div');
+        line.append(String(e[0]) + ' ');
+        const t = document.createElement('span');
+        t.textContent = new Date((e[3] || 0) * 1000).toLocaleString('pl-PL');
+        line.appendChild(t);
+        list.appendChild(line);
+      });
+      rc.appendChild(list);
+      box.appendChild(rc);
+    }
+ 
+    async function toggleVotingClosed() {
+      if (!JSONBIN_CONFIGURED || !isAdmin()) return;
+      const next = !(adminData && adminData.closed);
+      const msg = next
+        ? 'Zamknąć głosowanie? Nikt nie będzie mógł już zapisać głosów.'
+        : 'Ponownie otworzyć głosowanie?';
+      if (!confirm(msg)) return;
+      try {
+        const data = await binRead(0);
+        data.closed = next;
+        await binWrite(data);
+        adminData = data;
+        setAdminNote('', false);
+        renderAdmin();
+      } catch (e) {
+        setAdminNote('Nie udało się zmienić statusu głosowania.', true);
+      }
+    }
+ 
+    function downloadResults() {
+      if (!adminData) return;
+      const blob = new Blob([JSON.stringify(adminData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wyniki-klipy-roku-2026.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
  
     // ===== Odsłanianie kafelków =====
@@ -1541,10 +2013,7 @@
     }
  
     function startVoting() {
-      if (DISCORD_CONFIGURED && !currentUser) {
-        showAuthHint('Zaloguj się przez Discord, aby zagłosować.');
-        return;
-      }
+      if (!requireLogin()) return;
       document.getElementById('home-screen').style.display = 'none';
       buildCategories();
       currentIndex = 0;
@@ -1555,6 +2024,8 @@
  
     function goToHome() {
       stopAllVideos();
+      stopAdminPolling();
+      document.getElementById('admin-screen').style.display = 'none';
       document.getElementById('voting-screen').style.display = 'none';
       document.getElementById('summary-screen').style.display = 'none';
       document.getElementById('home-screen').style.display = 'flex';
@@ -1743,25 +2214,49 @@
  
       const status = document.getElementById('summary-status');
       const who = currentUser ? ' (' + currentUser.name + ')' : '';
-      status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
+      status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + (JSONBIN_CONFIGURED ? '' : ' (tylko lokalnie)') + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
       status.className = submitted ? 'done' : '';
       document.getElementById('submit-btn').textContent = submitted ? 'EDYTUJ GŁOSY' : 'ZATWIERDŹ GŁOSY ✔';
     }
  
-    function submitVotes() {
+    async function submitVotes() {
       if (submitted) { backToVoting(); return; }
+      if (!currentUser) { goToHome(); requireLogin(); return; }
  
       const voted = Object.keys(votes).length;
+      if (voted === 0) { alert('Najpierw wybierz przynajmniej jeden klip.'); return; }
+ 
       const hasBoost = boostCategory !== null && votes[boostCategory] !== undefined;
       const warnings = [];
       if (voted < totalCategories) warnings.push(`Nie zagłosowano w ${totalCategories - voted} kategoriach.`);
-      if (voted > 0 && !hasBoost) warnings.push('Nie wykorzystano podbicia +1.');
+      if (!hasBoost) warnings.push('Nie wykorzystano podbicia +1.');
       if (warnings.length && !confirm(warnings.join('\n') + '\n\nZatwierdzić mimo to?')) return;
  
-      submitted = true;
-      saveState();
-      refreshStartButton();
-      renderSummary();
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('summary-status');
+      btn.disabled = true;
+      status.className = '';
+      status.textContent = 'Zapisywanie głosów…';
+ 
+      try {
+        if (JSONBIN_CONFIGURED) {
+          const data = await binRead(0);                 // 1 odczyt (świeże dane, żeby nie nadpisać cudzych głosów)
+          if (data.closed) {
+            status.textContent = 'Głosowanie zostało zamknięte. Nie można już zapisać głosów.';
+            return;
+          }
+          data.votes[currentUser.id] = encodeEntry();    // jedno konto = jeden wpis (ponowne zatwierdzenie go nadpisuje)
+          await binWrite(data);                          // 1 zapis
+        }
+        submitted = true;
+        saveState();
+        refreshStartButton();
+        renderSummary();
+      } catch (e) {
+        status.textContent = 'Nie udało się zapisać głosów. Spróbuj ponownie za chwilę.';
+      } finally {
+        btn.disabled = false;
+      }
     }
  
     function playSelectAnimation(card) {
@@ -1772,6 +2267,7 @@
     }
  
     function selectCard(cardElement, catIdx, clipIdx) {
+      if (!currentUser) return;
       const currentGrid = views[currentIndex];
       currentGrid.querySelectorAll('.nominee-card').forEach(card => {
         card.classList.remove('selected');
