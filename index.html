@@ -813,6 +813,7 @@
  
     #summary-status { max-width: 46%; font-size: 12px; line-height: 1.4; color: #a89f91; text-align: center; }
     #summary-status.done { color: #f3e5ab; font-weight: 700; }
+    #summary-status.error { color: #ff9a9a; }
  
     @media (max-width: 700px) {
       .summary-body { padding: 20px 16px 32px; }
@@ -1041,7 +1042,7 @@
     .res-recent { font-size: 12px; color: #c9c1b3; line-height: 1.9; }
     .res-recent span { color: #a89f91; }
  
-    /* ===== Lista głosujących (panel admina) ===== */
+    /* ===== Lista głosujących ===== */
     .voters-card {
       margin-top: 18px;
       background: #0f0d0a;
@@ -1662,6 +1663,8 @@
       loadState();
       refreshStartButton();
       renderAuth();
+      // Sprawdź, czy nasz głos nadal istnieje w JSONBin (np. po usunięciu przez admina)
+      syncVoteStateFromServer();
     }
  
     function discordLogout() {
@@ -1710,6 +1713,32 @@
       refreshStartButton();
       renderAuth();
       await handleDiscordCallback();
+      // Po inicjalizacji sprawdź, czy nasz głos nadal istnieje w JSONBin
+      if (currentUser) syncVoteStateFromServer();
+    }
+ 
+    // ===== Weryfikacja stanu głosu po stronie serwera =====
+    // Jeśli admin usunął głos użytkownika, jego localStorage nadal ma submitted=true.
+    // Ta funkcja sprawdza, czy ID użytkownika istnieje w data.votes i resetuje stan, jeśli nie.
+    async function syncVoteStateFromServer() {
+      if (!JSONBIN_CONFIGURED || !currentUser) return;
+      try {
+        const data = await binRead(3000);
+        const exists = data.votes && Object.prototype.hasOwnProperty.call(data.votes, currentUser.id);
+        if (!exists && submitted) {
+          // Głos został usunięty przez admina — resetujemy stan, użytkownik może zagłosować ponownie
+          votes = {};
+          boostCategory = null;
+          submitted = false;
+          revealed.clear();
+          saveState();
+          refreshStartButton();
+          showAuthHint('Twój poprzedni głos został usunięty przez administratora. Możesz zagłosować ponownie.');
+          console.info('Głos użytkownika został usunięty z JSONBin — stan lokalny zresetowany.');
+        }
+      } catch (e) {
+        console.warn('Nie udało się zweryfikować stanu głosu:', e);
+      }
     }
  
     // ===== Zapis i liczenie głosów (JSONBin) =====
@@ -1998,7 +2027,6 @@
       rc.appendChild(list);
       box.appendChild(rc);
  
-      // ===== Lista wszystkich głosujących z możliwością usunięcia =====
       renderVotersList(data);
     }
  
