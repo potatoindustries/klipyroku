@@ -174,9 +174,11 @@
  
     .category-title {
       font-family: 'Cinzel', serif;
-      font-size: 26px;
+      font-size: clamp(28px, 3vw, 40px);
       font-weight: 800;
       letter-spacing: 4px;
+      line-height: 1.1;
+      text-align: center;
       color: #f3e5ab;
       text-transform: uppercase;
     }
@@ -221,7 +223,7 @@
  
     .nominee-card {
       background: transparent;
-      border: 2px solid #29241c;
+      border: none;
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -236,14 +238,12 @@
       position: relative;
     }
  
-    .nominee-card:hover {
-      border-color: rgba(212, 175, 55, 0.5);
+    .nominee-card:hover::after {
+      box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.5);
     }
  
     .nominee-card.selected {
-      border-color: #d4af37;
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
-      background: transparent;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.5);
     }
  
     .video-container {
@@ -521,7 +521,6 @@
       width: 0;
       height: 100%;
       background: linear-gradient(90deg, #aa7c11, #d4af37);
-      transition: width 0.5s ease, background 0.4s ease, box-shadow 0.4s ease;
     }
  
     .tick.active i { width: 100%; }
@@ -587,19 +586,17 @@
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 6;
-      border-radius: 12px;
+      z-index: 8;
+      border-radius: inherit;
       pointer-events: none;
-      opacity: 0;
-      box-shadow: inset 0 0 0 2px #d4af37, inset 0 0 36px rgba(212, 175, 55, 0.28);
+      box-shadow: inset 0 0 0 2px #29241c;
+      transition: box-shadow 0.3s ease;
     }
  
-    .nominee-card.flash::after { animation: selectFlash 0.7s ease-out; }
- 
-    @keyframes selectFlash {
-      0%   { opacity: 0; }
-      30%  { opacity: 1; }
-      100% { opacity: 0; }
+    /* zaznaczony kafelek: jedna jednolita złota ramka + cienka ciemna linia od strony obrazu */
+    .nominee-card.selected::after,
+    .nominee-card.selected:hover::after {
+      box-shadow: inset 0 0 0 5px #d4af37, inset 0 0 0 6px rgba(0, 0, 0, 0.55);
     }
  
     /* ===== Ekran podsumowania głosów ===== */
@@ -825,10 +822,118 @@
     }
  
     @media (prefers-reduced-motion: reduce) {
-      .nominee-card.flash::after,
       #summary-list.enter .summary-card,
       .summary-card.pop { animation: none !important; }
     }
+ 
+    /* ===== Zasłona kafelków (odsłaniana kliknięciem) ===== */
+    .tile-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 40%, #2a241a 0%, #0d0b08 80%);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+ 
+    .tile-cover::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+ 
+    .cover-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 3.6vw, 52px);
+      font-weight: 900;
+      line-height: 1;
+      color: #d4af37;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+    }
+ 
+    .cover-hint {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #a89f91;
+      transition: color 0.25s ease;
+    }
+ 
+    .nominee-card:hover .cover-hint { color: #f3e5ab; }
+ 
+    .nominee-card.revealed .tile-cover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      .tile-cover { transition: none; }
+    }
+ 
+    /* ===== Logowanie przez Discord ===== */
+    .auth-box { display: flex; justify-content: center; margin-bottom: 18px; }
+ 
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: #5865F2;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+ 
+    .btn-discord:hover { background: #4752c4; }
+    .btn-discord svg { width: 22px; height: 22px; flex-shrink: 0; }
+ 
+    .auth-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 10px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 40px;
+    }
+ 
+    .auth-avatar { width: 34px; height: 34px; border-radius: 50%; background: #241f17; }
+    .auth-name { font-size: 13px; font-weight: 700; color: #e8e2d5; }
+    .auth-name strong { color: #f3e5ab; }
+ 
+    .auth-logout {
+      padding: 7px 14px;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      color: #f3e5ab;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+ 
+    .auth-logout:hover { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
+ 
+    .auth-hint { min-height: 18px; margin-top: 14px; font-size: 12px; font-weight: 700; color: #e8c872; }
   </style>
 </head>
 <body>
@@ -856,7 +961,9 @@
  
     <div>
       <p style="color: #dcd6cd; margin-bottom: 20px;">Zagłosuj na swoich faworytów w plebiscycie!</p>
+      <div class="auth-box" id="auth-box"></div>
       <button class="btn-start" onclick="startVoting()">Rozpocznij Głosowanie</button>
+      <div class="auth-hint" id="auth-hint"></div>
     </div>
  
     <div class="home-sponsors">
@@ -969,7 +1076,7 @@
         { name: "Paint and Seek", url: "https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/paint_and_seek_codes_june_2026_hero_db05c7cedb.webp" },
         { name: "Backseat Rally", url: "https://assetsio.gnwcdn.com/backseatrally_guide_header.jpg?width=690&quality=85&format=jpg&dpr=3&auto=webp" },
         { name: "ChinaSide Tycoon", url: "https://twinfinite.net/wp-content/uploads/2026/09/chinaside-tycoon-codes.jpg?fit=1200%2C675" },
-        { name: "Polish Car Driving", url: "https://samequizy.pl/wp-content/uploads/2023/09/30/images_950fbac06d81.jpeg" },
+        { name: "K2 Climbing Simulator", url: "https://assetsio.gnwcdn.com/K2-Climbing-Simulation.webp?width=1200&height=630&fit=crop&enable=upscale&auto=webp" },
         { name: "MotoLegends", url: "https://i.ytimg.com/vi/oB15-rZ35Ic/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFj7jqjWBA0xpj2RKLcl0yhZKhMw" }
       ]},
       { title: "EVENT ROKU", clips: [
@@ -1170,12 +1277,12 @@
     const STORAGE_KEY = 'klipyRoku2026';
  
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ votes, boostCategory, submitted })); } catch (e) {}
+      try { localStorage.setItem(stateKey(), JSON.stringify({ votes, boostCategory, submitted })); } catch (e) {}
     }
  
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(stateKey());
         if (!raw) return;
         const d = JSON.parse(raw);
         votes = d.votes || {};
@@ -1198,6 +1305,170 @@
       return m ? `https://img.youtube.com/vi/${m[1]}/mqdefault.jpg` : '';
     }
  
+    // ===== Logowanie przez Discord =====
+    // Wymaga aplikacji w Discord Developer Portal (https://discord.com/developers/applications):
+    //  1. OAuth2 -> Redirects: dodaj dokładnie adres tej strony (np. https://twojadomena.pl/plebiscyt.html)
+    //  2. Skopiuj "Client ID" i wklej poniżej.
+    // Używany jest przepływ "implicit grant" (scope: identify) - działa bez serwera, ale NIE zabezpiecza głosów.
+    const DISCORD_CLIENT_ID = '1585239380400935027';
+    const DISCORD_REDIRECT_URI = location.origin + location.pathname;
+    const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
+    const USER_KEY = STORAGE_KEY + ':user';
+    const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
+    let currentUser = null;   // { id, name, username, avatar }
+ 
+    function stateKey() {
+      return STORAGE_KEY + ':' + (currentUser ? currentUser.id : 'guest');
+    }
+ 
+    function resetVoteState() {
+      votes = {};
+      boostCategory = null;
+      submitted = false;
+      revealed.clear();
+    }
+ 
+    function avatarUrl(u) {
+      if (u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`;
+      let idx = 0;
+      try { idx = Number((BigInt(u.id) >> 22n) % 6n); } catch (e) {}
+      return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+    }
+ 
+    function showAuthHint(text) {
+      document.getElementById('auth-hint').textContent = text || '';
+    }
+ 
+    function renderAuth() {
+      const box = document.getElementById('auth-box');
+      box.innerHTML = '';
+ 
+      if (currentUser) {
+        showAuthHint('');
+        const chip = document.createElement('div');
+        chip.className = 'auth-chip';
+ 
+        const img = document.createElement('img');
+        img.className = 'auth-avatar';
+        img.src = avatarUrl(currentUser);
+        img.alt = '';
+ 
+        const name = document.createElement('span');
+        name.className = 'auth-name';
+        name.append('Zalogowano jako ');
+        const strong = document.createElement('strong');
+        strong.textContent = currentUser.name;
+        name.appendChild(strong);
+ 
+        const out = document.createElement('button');
+        out.type = 'button';
+        out.className = 'auth-logout';
+        out.textContent = 'WYLOGUJ';
+        out.addEventListener('click', discordLogout);
+ 
+        chip.appendChild(img);
+        chip.appendChild(name);
+        chip.appendChild(out);
+        box.appendChild(chip);
+      } else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-discord';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5h14a2 2 0 012 2v9a2 2 0 01-2 2h-6.5L9 21v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><circle cx="9" cy="11.5" r="1.7" fill="#5865F2"/><circle cx="15" cy="11.5" r="1.7" fill="#5865F2"/></svg><span>Zaloguj przez Discord</span>';
+        btn.addEventListener('click', discordLogin);
+        box.appendChild(btn);
+      }
+    }
+ 
+    function discordLogin() {
+      if (!DISCORD_CONFIGURED) {
+        alert('Logowanie przez Discord nie jest jeszcze skonfigurowane.\n\nWpisz Client ID aplikacji Discord w stałej DISCORD_CLIENT_ID w kodzie strony.');
+        return;
+      }
+      if (!/^https?:$/.test(location.protocol)) {
+        alert('Discord wymaga, aby strona była otwarta z adresu http(s) (hosting lub localhost), a nie z pliku na dysku.');
+        return;
+      }
+      const state = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+      try { sessionStorage.setItem(OAUTH_STATE_KEY, state); } catch (e) {}
+      const params = new URLSearchParams({
+        client_id: DISCORD_CLIENT_ID,
+        redirect_uri: DISCORD_REDIRECT_URI,
+        response_type: 'token',
+        scope: 'identify',
+        state
+      });
+      location.href = 'https://discord.com/oauth2/authorize?' + params.toString();
+    }
+ 
+    function setUser(u) {
+      currentUser = u;
+      try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (e) {}
+      resetVoteState();
+      loadState();
+      refreshStartButton();
+      renderAuth();
+    }
+ 
+    function discordLogout() {
+      currentUser = null;
+      try { localStorage.removeItem(USER_KEY); } catch (e) {}
+      resetVoteState();
+      loadState();
+      refreshStartButton();
+      renderAuth();
+    }
+ 
+    // Po powrocie z Discorda token jest w adresie (#access_token=...). Pobieramy profil i od razu czyścimy adres.
+    async function handleDiscordCallback() {
+      if (!location.hash.includes('access_token')) return;
+      const p = new URLSearchParams(location.hash.slice(1));
+      const token = p.get('access_token');
+      const state = p.get('state');
+      history.replaceState(null, '', location.pathname + location.search);
+ 
+      let expected = null;
+      try {
+        expected = sessionStorage.getItem(OAUTH_STATE_KEY);
+        sessionStorage.removeItem(OAUTH_STATE_KEY);
+      } catch (e) {}
+ 
+      if (!token || !expected || state !== expected) {
+        showAuthHint('Logowanie nie powiodło się. Spróbuj ponownie.');
+        return;
+      }
+ 
+      try {
+        const res = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + token } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const u = await res.json();
+        setUser({ id: u.id, name: u.global_name || u.username, username: u.username, avatar: u.avatar });
+      } catch (e) {
+        showAuthHint('Nie udało się pobrać profilu z Discorda. Spróbuj ponownie.');
+      }
+    }
+ 
+    async function initAuth() {
+      try {
+        const raw = localStorage.getItem(USER_KEY);
+        if (raw) currentUser = JSON.parse(raw);
+      } catch (e) {}
+      loadState();
+      refreshStartButton();
+      renderAuth();
+      await handleDiscordCallback();
+    }
+ 
+    // ===== Odsłanianie kafelków =====
+    const revealed = new Set();   // klucze "kategoria:klip" odsłoniętych kafelków
+ 
+    function revealCard(card, catIdx, clipIdx) {
+      revealed.add(catIdx + ':' + clipIdx);
+      card.classList.add('revealed');
+      const f = card.querySelector('iframe');
+      if (f && !f.getAttribute('src')) f.src = f.dataset.src; // film ładuje się dopiero po odsłonięciu
+    }
+ 
     function buildCategories() {
       const container = document.getElementById('categories-container');
       container.innerHTML = '';
@@ -1215,6 +1486,7 @@
           // KLIKNIĘCIE W KARTĘ = ZAZNACZENIE (ale nie w przycisk powiększania)
           card.addEventListener('click', function(e) {
             if (e.target.closest('.btn-expand')) return;
+            if (!card.classList.contains('revealed')) { revealCard(card, idx, i); return; }
             selectCard(card, idx, i);
           });
  
@@ -1223,7 +1495,7 @@
  
           const media = isImage
             ? `<img src="${clip.url}" alt="${clip.name}">`
-            : `<iframe src="${clip.url}" allowfullscreen allow="encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
+            : `<iframe data-src="${clip.url}" allowfullscreen allow="encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
  
           card.innerHTML = `
             <div class="video-container">
@@ -1237,6 +1509,13 @@
               </div>
             </div>
           `;
+ 
+          // ZASŁONA: kafelek jest zakryty, dopóki użytkownik go nie odsłoni
+          const cover = document.createElement('div');
+          cover.className = 'tile-cover';
+          cover.innerHTML = `<span class="cover-num">${i + 1}</span><span class="cover-hint">KLIKNIJ, ABY ODSŁONIĆ</span>`;
+          card.appendChild(cover);
+          if (revealed.has(idx + ':' + i) || votes[idx] === i) card.classList.add('revealed');
  
           // PRZYWRÓCENIE ZAZNACZENIA (gdy użytkownik wraca do kategorii)
           if (votes[idx] === i) {
@@ -1262,6 +1541,10 @@
     }
  
     function startVoting() {
+      if (DISCORD_CONFIGURED && !currentUser) {
+        showAuthHint('Zaloguj się przez Discord, aby zagłosować.');
+        return;
+      }
       document.getElementById('home-screen').style.display = 'none';
       buildCategories();
       currentIndex = 0;
@@ -1271,6 +1554,7 @@
     }
  
     function goToHome() {
+      stopAllVideos();
       document.getElementById('voting-screen').style.display = 'none';
       document.getElementById('summary-screen').style.display = 'none';
       document.getElementById('home-screen').style.display = 'flex';
@@ -1288,6 +1572,24 @@
       updateUI(step);
     }
  
+    // ===== Zatrzymywanie filmów poza aktywną kategorią =====
+    // Aktywna kategoria ładuje filmy, pozostałe dostają "czyste" ramki bez src (odtwarzanie się kończy).
+    function setVideosActive(view, on) {
+      view.querySelectorAll('iframe').forEach(f => {
+        if (on) {
+          if (f.closest('.nominee-card.revealed') && !f.getAttribute('src')) f.src = f.dataset.src;
+        } else if (f.getAttribute('src')) {
+          const fresh = f.cloneNode(false);
+          fresh.removeAttribute('src');
+          f.replaceWith(fresh);
+        }
+      });
+    }
+ 
+    function stopAllVideos() {
+      document.querySelectorAll('.category-view').forEach(v => setVideosActive(v, false));
+    }
+ 
     function updateUI(dir = 0) {
       if (!views.length) return;
  
@@ -1296,6 +1598,7 @@
         if (idx === currentIndex) {
           if (dir !== 0) view.classList.add(dir > 0 ? 'dir-next' : 'dir-prev');
           view.classList.add('active');
+          setVideosActive(view, true);
  
           const titleEl = document.getElementById('display-category-title');
           titleEl.innerText = view.getAttribute('data-title');
@@ -1307,6 +1610,7 @@
           splash.classList.add('show');
         } else {
           view.classList.remove('active');
+          setVideosActive(view, false);
         }
       });
  
@@ -1333,6 +1637,7 @@
  
     // ===== Podsumowanie głosów i podbicie kategorii =====
     function showSummary() {
+      stopAllVideos();
       document.getElementById('home-screen').style.display = 'none';
       document.getElementById('voting-screen').style.display = 'none';
       document.getElementById('summary-screen').style.display = 'flex';
@@ -1437,7 +1742,8 @@
       document.getElementById('stat-boost').textContent = hasBoost ? CATEGORIES[boostCategory].title : 'NIE WYBRANO';
  
       const status = document.getElementById('summary-status');
-      status.textContent = submitted ? '✔ Głosy zatwierdzone. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory';
+      const who = currentUser ? ' (' + currentUser.name + ')' : '';
+      status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
       status.className = submitted ? 'done' : '';
       document.getElementById('submit-btn').textContent = submitted ? 'EDYTUJ GŁOSY' : 'ZATWIERDŹ GŁOSY ✔';
     }
@@ -1506,8 +1812,7 @@
       if (e.key === 'Escape') closeOverlay();
     });
  
-    loadState();
-    refreshStartButton();
+    initAuth();
   </script>
 </body>
 </html>
