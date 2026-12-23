@@ -1833,17 +1833,14 @@
       throw err;
     }
  
-    function describeBinError(e) {
-      console.error('Błąd JSONBin:', e);
-      if (e && (e.status === 401 || e.status === 403)) {
-        return 'JSONBin odrzucił klucz (' + e.status + '). Sprawdź konfigurację w pliku config.js.';
-      }
-      if (e && e.status === 404) return 'Nie znaleziono bina (404). Sprawdź JSONBIN_BIN_ID w config.js.';
-      if (e && e.status === 422) return 'JSONBin odrzucił dane (422).';
-      if (e && e.status === 429) return 'Limit zapytań JSONBin został wyczerpany (429). Spróbuj za chwilę.';
-      if (e && e.status) return 'Błąd JSONBin (' + e.status + ').';
-      return 'Brak połączenia z JSONBin (sieć, blokada reklam/rozszerzenie albo CORS). Szczegóły w konsoli (F12).';
-    }
+function describeBinError(e) {
+  console.error('Błąd JSONBin:', e);
+  if (e && e.status === 401) return 'Klucz JSONBin nieprawidłowy lub wygasły (401).';
+  if (e && e.status === 403) return 'Klucz JSONBin nie ma uprawnień do tego Bina (403).';
+  if (e && e.status === 404) return 'Nie znaleziono Bina (404).';
+  if (e && e.status === 429) return 'Limit zapytań JSONBin wyczerpany (429).';
+  return 'Błąd sieci lub połączenia (sprawdź proxy/rozszerzenia). Szczegóły w konsoli.';
+}
  
     // ===== Weryfikacja stanu głosu po stronie serwera =====
     async function syncVoteStateFromServer() {
