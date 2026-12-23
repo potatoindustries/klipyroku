@@ -1310,8 +1310,11 @@
     //  1. OAuth2 -> Redirects: dodaj dokładnie adres tej strony (np. https://twojadomena.pl/plebiscyt.html)
     //  2. Skopiuj "Client ID" i wklej poniżej.
     // Używany jest przepływ "implicit grant" (scope: identify) - działa bez serwera, ale NIE zabezpiecza głosów.
-    const DISCORD_CLIENT_ID = '1585239380400935027';
-    const DISCORD_REDIRECT_URI = location.origin + location.pathname;
+    const DISCORD_CLIENT_ID = '';
+    // Zostaw puste, aby użyć adresu bieżącej strony. Gdy Discord zgłasza "Invalid OAuth2 redirect_uri",
+    // wpisz tu DOKŁADNIE ten sam adres, który dodałeś w Developer Portal (OAuth2 -> Redirects).
+    const DISCORD_REDIRECT_URI_OVERRIDE = '';
+    const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
     const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
     const USER_KEY = STORAGE_KEY + ':user';
     const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
@@ -1387,6 +1390,16 @@
       }
       if (!/^https?:$/.test(location.protocol)) {
         alert('Discord wymaga, aby strona była otwarta z adresu http(s) (hosting lub localhost), a nie z pliku na dysku.');
+        return;
+      }
+      if (location.origin === 'null' && !DISCORD_REDIRECT_URI_OVERRIDE) {
+        alert('Nie da się ustalić adresu strony (otwarta w podglądzie lub z pliku). Otwórz ją z prawdziwego adresu http(s) albo wpisz adres w DISCORD_REDIRECT_URI_OVERRIDE.');
+        return;
+      }
+      console.info('Adres przekierowania wysyłany do Discorda:', DISCORD_REDIRECT_URI);
+      // Diagnostyka: otwórz stronę z "?debug" w adresie, aby zobaczyć dokładny adres przed przejściem do Discorda
+      if (new URLSearchParams(location.search).has('debug') &&
+          !confirm('Adres przekierowania wysyłany do Discorda:\n\n' + DISCORD_REDIRECT_URI + '\n\nMusi być identyczny z adresem w Developer Portal (OAuth2 -> Redirects). Kontynuować?')) {
         return;
       }
       const state = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
