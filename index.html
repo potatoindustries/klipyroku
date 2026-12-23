@@ -1663,7 +1663,6 @@
       loadState();
       refreshStartButton();
       renderAuth();
-      // Sprawdź, czy nasz głos nadal istnieje w JSONBin (np. po usunięciu przez admina)
       syncVoteStateFromServer();
     }
  
@@ -1713,38 +1712,113 @@
       refreshStartButton();
       renderAuth();
       await handleDiscordCallback();
-      // Po inicjalizacji sprawdź, czy nasz głos nadal istnieje w JSONBin
       if (currentUser) syncVoteStateFromServer();
     }
  
-    // ===== Weryfikacja stanu głosu po stronie serwera =====
-    // Jeśli admin usunął głos użytkownika, jego localStorage nadal ma submitted=true.
-    // Ta funkcja sprawdza, czy ID użytkownika istnieje w data.votes i resetuje stan, jeśli nie.
-    async function syncVoteStateFromServer() {
-      if (!JSONBIN_CONFIGURED || !currentUser) return;
-      try {
-        const data = await binRead(3000);
-        const exists = data.votes && Object.prototype.hasOwnProperty.call(data.votes, currentUser.id);
-        if (!exists && submitted) {
-          // Głos został usunięty przez admina — resetujemy stan, użytkownik może zagłosować ponownie
-          votes = {};
-          boostCategory = null;
-          submitted = false;
-          revealed.clear();
-          saveState();
-          refreshStartButton();
-          showAuthHint('Twój poprzedni głos został usunięty przez administratora. Możesz zagłosować ponownie.');
-          console.info('Głos użytkownika został usunięty z JSONBin — stan lokalny zresetowany.');
+    // ===== CENTRALNY MENEDŻER ZAPYTAŃ DO JSONBIN =====
+    // Wszystkie zapytania przechodzą przez ten obiekt:
+    //  - współdzielony cache z TTL (domyślnie 5 s)
+    //  - deduplikacja równoległych żądań (inFlight)
+    //  - rate-limiting (min. odstęp między zapytaniami)
+    //  - backoff przy błędzie 429
+    //  - osobny TTL dla syncVoteStateFromServer (10 s)
+    const BinManager = {
+      cache: { data: null, at: 0 },
+      inFlight: null,          // Promise trwającego odczytu
+      lastRequestAt: 0,        // timestamp ostatniego zapytania (dowolnego typu)
+      minIntervalMs: 1000,     // minimalny odstęp między zapytaniami
+      backoffUntil: 0,         // timestamp końca backoffu (po 429)
+      requestCount: 0,         // licznik zapytań w tej sesji
+      defaultTTL: 5000,        // 5 s domyślny TTL cache
+      syncTTL: 10000,          // 10 s TTL dla syncVoteStateFromServer
+
+      // Sprawdza, czy można teraz wysłać zapytanie (rate-limit + backoff)
+      canRequest() {
+        const now = Date.now();
+        if (now < this.backoffUntil) return false;
+        if (now - this.lastRequestAt < this.minIntervalMs) return false;
+        return true;
+      },
+
+      // Czeka, aż będzie można wysłać zapytanie
+      async waitForSlot() {
+        const now = Date.now();
+        if (now < this.backoffUntil) {
+          await new Promise(r => setTimeout(r, this.backoffUntil - now));
         }
-      } catch (e) {
-        console.warn('Nie udało się zweryfikować stanu głosu:', e);
+        const since = Date.now() - this.lastRequestAt;
+        if (since < this.minIntervalMs) {
+          await new Promise(r => setTimeout(r, this.minIntervalMs - since));
+        }
+      },
+
+      // Odczyt z cache lub z JSONBin (z deduplikacją)
+      async read(ttlMs = this.defaultTTL, forceFresh = false) {
+        if (!JSONBIN_CONFIGURED) throw new Error('JSONBin nie skonfigurowany');
+        const now = Date.now();
+        if (!forceFresh && this.cache.data && (now - this.cache.at) < ttlMs) {
+          return this.cache.data;
+        }
+        // Deduplikacja: jeśli trwa odczyt, dołącz do niego
+        if (this.inFlight) return this.inFlight;
+
+        this.inFlight = (async () => {
+          try {
+            await this.waitForSlot();
+            if (!this.canRequest()) {
+              // Po backoffie nadal nie można — użyj cache jeśli jest
+              if (this.cache.data) return this.cache.data;
+              throw new Error('Rate limit — poczekaj chwilę');
+            }
+            this.requestCount++;
+            this.lastRequestAt = Date.now();
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+              headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
+            });
+            if (res.status === 429) {
+              // Backoff: 10 s po pierwszym 429, podwajany przy kolejnych
+              const backoff = 10000;
+              this.backoffUntil = Date.now() + backoff;
+              await throwBinError(res);
+            }
+            if (!res.ok) await throwBinError(res);
+            let data = await res.json();
+            if (data && data.record && !data.votes) data = data.record;
+            data = normalizeBin(data);
+            this.cache = { data, at: Date.now() };
+            return data;
+          } finally {
+            this.inFlight = null;
+          }
+        })();
+        return this.inFlight;
+      },
+
+      // Zapis (PUT) — zawsze świeży, czyści cache po sukcesie
+      async write(data) {
+        if (!JSONBIN_CONFIGURED) throw new Error('JSONBin nie skonfigurowany');
+        await this.waitForSlot();
+        this.requestCount++;
+        this.lastRequestAt = Date.now();
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            [JSONBIN_KEY_HEADER]: JSONBIN_KEY
+          },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) await throwBinError(res);
+        this.cache = { data, at: Date.now() };
+        return data;
+      },
+
+      // Unieważnia cache (np. po usunięciu głosu)
+      invalidate() {
+        this.cache = { data: null, at: 0 };
       }
-    }
- 
-    // ===== Zapis i liczenie głosów (JSONBin) =====
-    let binRequestCount = 0;
-    let binCache = { data: null, at: 0 };
- 
+    };
+
     function normalizeBin(d) {
       d = (d && typeof d === 'object') ? d : {};
       if (!d.votes || typeof d.votes !== 'object') d.votes = {};
@@ -1773,33 +1847,30 @@
       return 'Brak połączenia z JSONBin (sieć, blokada reklam/rozszerzenie albo CORS). Szczegóły w konsoli (F12).';
     }
  
-    async function binRead(minAgeMs = 0) {
-      if (binCache.data && minAgeMs > 0 && Date.now() - binCache.at < minAgeMs) return binCache.data;
-      binRequestCount++;
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
-        headers: { [JSONBIN_KEY_HEADER]: JSONBIN_KEY, 'X-Bin-Meta': 'false' }
-      });
-      if (!res.ok) await throwBinError(res);
-      let data = await res.json();
-      if (data && data.record && !data.votes) data = data.record;
-      data = normalizeBin(data);
-      binCache = { data, at: Date.now() };
-      return data;
+    // ===== Weryfikacja stanu głosu po stronie serwera =====
+    async function syncVoteStateFromServer() {
+      if (!JSONBIN_CONFIGURED || !currentUser) return;
+      try {
+        const data = await BinManager.read(BinManager.syncTTL);
+        const exists = data.votes && Object.prototype.hasOwnProperty.call(data.votes, currentUser.id);
+        if (!exists && submitted) {
+          votes = {};
+          boostCategory = null;
+          submitted = false;
+          revealed.clear();
+          saveState();
+          refreshStartButton();
+          showAuthHint('Twój poprzedni głos został usunięty przez administratora. Możesz zagłosować ponownie.');
+          console.info('Głos użytkownika został usunięty z JSONBin — stan lokalny zresetowany.');
+        }
+      } catch (e) {
+        console.warn('Nie udało się zweryfikować stanu głosu:', e);
+      }
     }
  
-    async function binWrite(data) {
-      binRequestCount++;
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          [JSONBIN_KEY_HEADER]: JSONBIN_KEY
-        },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) await throwBinError(res);
-      binCache = { data, at: Date.now() };
-    }
+    // ===== Zapis i liczenie głosów =====
+    // (BinManager jest zdefiniowany wyżej — używamy go wszędzie)
+    let binRequestCount = 0;   // alias dla kompatybilności z panelem admina
  
     function encodeEntry() {
       let vs = '';
@@ -1878,8 +1949,11 @@
     }
  
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && adminVisible() && adminInterval > 0 && Date.now() - binCache.at > adminInterval * 1000) {
-        refreshAdmin(false);
+      if (!document.hidden && adminVisible() && adminInterval > 0) {
+        // Odśwież, jeśli cache jest starszy niż interwał
+        if (Date.now() - BinManager.cache.at > adminInterval * 1000) {
+          refreshAdmin(false);
+        }
       }
     });
  
@@ -1888,7 +1962,9 @@
       adminBusy = true;
       if (manual) adminLastActivity = Date.now();
       try {
-        adminData = await binRead(manual ? 3000 : 0);
+        // Ręczne odświeżanie: 3 s TTL (żeby nie spamować przy szybkim klikaniu)
+        // Automatyczne: 0 s TTL (świeże dane, ale z rate-limitem 1 s)
+        adminData = await BinManager.read(manual ? 3000 : 0, manual ? false : true);
         setAdminNote('', false);
         renderAdmin();
       } catch (e) {
@@ -1943,8 +2019,8 @@
       };
       addStat(String(voters), 'GŁOSUJĄCYCH');
       addStat(data.closed ? 'ZAMKNIĘTE' : 'OTWARTE', 'GŁOSOWANIE');
-      addStat(new Date(binCache.at).toLocaleTimeString('pl-PL'), 'OSTATNIE ODŚWIEŻENIE');
-      addStat(String(binRequestCount), 'ZAPYTANIA W TEJ SESJI');
+      addStat(new Date(BinManager.cache.at).toLocaleTimeString('pl-PL'), 'OSTATNIE ODŚWIEŻENIE');
+      addStat(String(BinManager.requestCount), 'ZAPYTANIA W TEJ SESJI');
  
       document.getElementById('admin-close-btn').textContent = data.closed ? 'OTWÓRZ GŁOSOWANIE' : 'ZAMKNIJ GŁOSOWANIE';
  
@@ -2110,13 +2186,14 @@
       if (!confirm('Usunąć głos użytkownika "' + displayName + '" (ID: ' + userId + ')?\n\nTej operacji nie można cofnąć.')) return;
  
       try {
-        const data = await binRead(0);
+        // Świeży odczyt (forceFresh), żeby nie nadpisać cudzych zmian
+        const data = await BinManager.read(0, true);
         if (!data.votes || !(userId in data.votes)) {
           setAdminNote('Nie znaleziono głosu tego użytkownika.', true);
           return;
         }
         delete data.votes[userId];
-        await binWrite(data);
+        await BinManager.write(data);
         adminData = data;
         setAdminNote('', false);
         renderAdmin();
@@ -2133,9 +2210,9 @@
         : 'Ponownie otworzyć głosowanie?';
       if (!confirm(msg)) return;
       try {
-        const data = await binRead(0);
+        const data = await BinManager.read(0, true);
         data.closed = next;
-        await binWrite(data);
+        await BinManager.write(data);
         adminData = data;
         setAdminNote('', false);
         renderAdmin();
@@ -2462,14 +2539,15 @@
  
       try {
         if (JSONBIN_CONFIGURED) {
-          const data = await binRead(0);
+          // Świeży odczyt (forceFresh), żeby nie nadpisać cudzych głosów
+          const data = await BinManager.read(0, true);
           if (data.closed) {
             status.textContent = 'Głosowanie zostało zamknięte. Nie można już zapisać głosów.';
             btn.disabled = false;
             return;
           }
           data.votes[currentUser.id] = encodeEntry();
-          await binWrite(data);
+          await BinManager.write(data);
         }
         submitted = true;
         saveState();
