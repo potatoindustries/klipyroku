@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klipy Roku 2026 - Plebiscyt</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23d4af37'>K</text></svg>">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
- 
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
     html, body { height: 100%; }
- 
+
     body {
       background: radial-gradient(circle at 50% 20%, #1c1813 0%, #0a0a0a 100%);
       color: #ffffff;
@@ -24,7 +24,7 @@
       flex-direction: column;
       overflow-x: hidden;
     }
- 
+
     .top-ticker {
       background: linear-gradient(90deg, #c5a059, #f3e5ab, #c5a059);
       color: #0a0a0a;
@@ -38,7 +38,7 @@
       border-bottom: 1px solid rgba(0,0,0,0.3);
       flex-shrink: 0;
     }
- 
+
     #home-screen {
       flex: 1;
       display: flex;
@@ -48,9 +48,9 @@
       padding: 50px 20px;
       text-align: center;
     }
- 
+
     .brand-logo-container { margin-top: 40px; max-width: 100%; }
- 
+
     .brand-logo {
       display: inline-flex;
       align-items: center;
@@ -58,7 +58,7 @@
       flex-wrap: wrap;
       gap: 28px;
     }
- 
+
     .logo-holy {
       font-weight: 900;
       font-size: clamp(36px, 8vw, 64px);
@@ -69,13 +69,13 @@
       padding: 10px 22px;
       box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 0 18px rgba(212, 175, 55, 0.12);
     }
- 
+
     .logo-divider {
       width: 2px;
       align-self: stretch;
       background: linear-gradient(180deg, transparent, #d4af37, transparent);
     }
- 
+
     .logo-antosie {
       display: flex;
       flex-direction: column;
@@ -84,7 +84,7 @@
       font-family: 'Cinzel', serif;
       line-height: 1;
     }
- 
+
     .logo-antosie .zlote {
       display: flex;
       align-items: center;
@@ -94,7 +94,7 @@
       letter-spacing: 6px;
       color: #d4af37;
     }
- 
+
     .logo-antosie .year {
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
@@ -105,7 +105,7 @@
       padding: 4px 10px;
       border-radius: 20px;
     }
- 
+
     .logo-antosie .antosie {
       font-size: clamp(34px, 7vw, 58px);
       letter-spacing: 5px;
@@ -116,17 +116,17 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
- 
+
     .sub-edition {
       margin-top: 22px; font-size: 11px; letter-spacing: 4px;
       color: #a89f91; text-transform: uppercase;
     }
- 
+
     @media (max-width: 640px) {
       .logo-divider { display: none; }
       .logo-antosie { align-items: center; text-align: center; }
     }
- 
+
     .btn-start {
       background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
       color: #0a0a0a; border: none; padding: 18px 50px;
@@ -135,18 +135,18 @@
       box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
       transition: all 0.3s ease; text-transform: uppercase;
     }
- 
+
     .btn-start:hover {
       box-shadow: 0 12px 35px rgba(212, 175, 55, 0.55);
     }
- 
+
     .home-sponsors {
       display: flex; gap: 35px; align-items: center; opacity: 0.5;
       font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #d4af37;
     }
- 
+
     #voting-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
- 
+
     .voting-header {
       height: 70px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
@@ -154,7 +154,7 @@
       padding: 0 35px; background: #0d0d0d;
       flex-shrink: 0;
     }
- 
+
     .btn-back-home {
       background: transparent;
       border: 1px solid rgba(212, 175, 55, 0.4);
@@ -167,12 +167,12 @@
       cursor: pointer;
       transition: 0.2s;
     }
- 
+
     .btn-back-home:hover {
       background: rgba(212, 175, 55, 0.1);
       border-color: #d4af37;
     }
- 
+
     .category-title {
       font-family: 'Cinzel', serif;
       font-size: clamp(28px, 3vw, 40px);
@@ -183,14 +183,14 @@
       color: #f3e5ab;
       text-transform: uppercase;
     }
- 
+
     .mini-logo {
       font-family: 'Cinzel', serif;
       color: #d4af37;
       font-size: 13px;
       font-weight: 700;
     }
- 
+
     .voting-body {
       flex: 1;
       min-height: 0;
@@ -199,13 +199,13 @@
       flex-direction: column;
       overflow: hidden;
     }
- 
+
     #categories-container {
       flex: 1;
       min-height: 0;
       display: flex;
     }
- 
+
     .category-view {
       display: none;
       flex: 1;
@@ -219,9 +219,9 @@
       justify-items: stretch;
       overflow-y: auto;
     }
- 
+
     .category-view.active { display: grid; }
- 
+
     .nominee-card {
       background: transparent;
       border: none;
@@ -238,15 +238,15 @@
       cursor: pointer;
       position: relative;
     }
- 
+
     .nominee-card:hover::after {
       box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.5);
     }
- 
+
     .nominee-card.selected {
       box-shadow: 0 0 24px rgba(212, 175, 55, 0.5);
     }
- 
+
     .video-container {
       position: relative;
       width: 100%;
@@ -255,7 +255,7 @@
       background: #000;
       overflow: hidden;
     }
- 
+
     .video-container iframe,
     .video-container img {
       position: absolute;
@@ -267,7 +267,7 @@
       object-fit: cover;
       z-index: 1;
     }
- 
+
     .video-container img {
       top: 50%;
       bottom: auto;
@@ -276,14 +276,14 @@
       height: auto !important;
       object-fit: contain;
     }
- 
+
     .footer-actions {
       display: flex;
       align-items: stretch;
       gap: 8px;
       flex-shrink: 0;
     }
- 
+
     .btn-expand {
       background: #241f17;
       border: 1px solid #4a3f2b;
@@ -303,14 +303,14 @@
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
- 
+
     .btn-expand svg { display: block; pointer-events: none; }
- 
+
     .btn-expand:hover {
       border-color: #d4af37;
       background: #2e281d;
     }
- 
+
     /* Overlay pełnoekranowy */
     #media-overlay {
       display: none;
@@ -322,9 +322,9 @@
       justify-content: center;
       padding: 30px;
     }
- 
+
     #media-overlay.open { display: flex; }
- 
+
     .overlay-inner {
       width: 100%;
       height: 100%;
@@ -333,7 +333,7 @@
       gap: 14px;
       max-width: 1600px;
     }
- 
+
     .overlay-header {
       display: flex;
       align-items: center;
@@ -341,7 +341,7 @@
       gap: 16px;
       flex-shrink: 0;
     }
- 
+
     .overlay-title {
       font-size: 16px;
       font-weight: 800;
@@ -352,7 +352,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
- 
+
     .overlay-close {
       background: transparent;
       border: 1px solid rgba(212, 175, 55, 0.5);
@@ -366,12 +366,12 @@
       transition: 0.2s;
       flex-shrink: 0;
     }
- 
+
     .overlay-close:hover {
       background: rgba(212, 175, 55, 0.15);
       border-color: #d4af37;
     }
- 
+
     .overlay-media {
       flex: 1;
       min-height: 0;
@@ -383,7 +383,7 @@
       border-radius: 10px;
       overflow: hidden;
     }
- 
+
     .overlay-media img,
     .overlay-media iframe {
       max-width: 100%;
@@ -394,9 +394,9 @@
       object-fit: contain;
       display: block;
     }
- 
+
     .overlay-media img { object-fit: contain; }
- 
+
     .card-footer {
       position: absolute;
       left: 0;
@@ -410,9 +410,9 @@
       align-items: center;
       pointer-events: none;
     }
- 
+
     .card-footer .footer-actions { pointer-events: auto; }
- 
+
     .nominee-name {
       font-size: 12px;
       font-weight: 700;
@@ -424,7 +424,7 @@
       letter-spacing: 0.5px;
       text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
- 
+
     .vote-badge {
       background: #241f17;
       border: 1px solid #4a3f2b;
@@ -437,14 +437,14 @@
       transition: all 0.2s ease;
       cursor: pointer;
     }
- 
+
     .nominee-card.selected .vote-badge {
       background: linear-gradient(135deg, #f3e5ab, #d4af37);
       color: #0a0a0a;
       border-color: #f3e5ab;
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
     }
- 
+
     .voting-footer {
       height: 75px;
       background: #0a0a0a;
@@ -456,14 +456,14 @@
       position: relative;
       flex-shrink: 0;
     }
- 
+
     .footer-navigation {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
     }
- 
+
     .nav-arrow-btn,
     .btn-next-cat {
       background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
@@ -477,18 +477,18 @@
       cursor: pointer;
       transition: 0.2s;
     }
- 
+
     .nav-arrow-btn:hover:not(:disabled),
     .btn-next-cat:hover {
       box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
     }
- 
+
     .nav-arrow-btn:disabled {
       opacity: 0.3;
       cursor: not-allowed;
       box-shadow: none;
     }
- 
+
     .stepper {
       display: flex;
       flex-direction: column;
@@ -498,15 +498,15 @@
       left: 50%;
       transform: translateX(-50%);
     }
- 
+
     .stepper-text { font-size: 12px; color: #a89f91; }
- 
+
     .stepper-bars {
       display: flex;
       gap: 5px;
       width: min(640px, 42vw);
     }
- 
+
     .tick {
       flex: 1;
       min-width: 0;
@@ -515,24 +515,24 @@
       border-radius: 2px;
       overflow: hidden;
     }
- 
+
     .tick i {
       display: block;
       width: 0;
       height: 100%;
       background: linear-gradient(90deg, #aa7c11, #d4af37);
     }
- 
+
     .tick.active i { width: 100%; }
- 
+
     .tick.current i {
       background: linear-gradient(90deg, #d4af37, #f3e5ab);
       box-shadow: 0 0 8px rgba(243, 229, 171, 0.6);
     }
- 
+
     /* ===== Animacja przejścia ===== */
     .voting-body { position: relative; }
- 
+
     #category-splash {
       position: absolute;
       inset: 0;
@@ -555,31 +555,31 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.45));
     }
- 
+
     #category-splash.show { animation: splashInOut 2s ease forwards; }
- 
+
     @keyframes splashInOut {
       0%   { opacity: 0; }
       15%  { opacity: 1; }
       55%  { opacity: 1; }
       100% { opacity: 0; }
     }
- 
+
     @keyframes tileFadeIn {
       from { opacity: 0; }
       to   { opacity: 1; }
     }
- 
+
     .category-view.active .nominee-card {
       animation: tileFadeIn 1s ease-out backwards;
       animation-delay: calc(1s + var(--i, 0) * 40ms);
     }
- 
+
     @media (prefers-reduced-motion: reduce) {
       #category-splash { display: none; }
       .category-view.active .nominee-card { animation: none !important; }
     }
- 
+
     /* ===== Animacja wyboru klipu ===== */
     .nominee-card::after {
       content: '';
@@ -591,18 +591,18 @@
       box-shadow: inset 0 0 0 2px #29241c;
       transition: box-shadow 0.3s ease;
     }
- 
+
     .nominee-card.selected::after,
     .nominee-card.selected:hover::after {
       box-shadow: inset 0 0 0 5px #d4af37, inset 0 0 0 6px rgba(0, 0, 0, 0.55);
     }
- 
+
     /* ===== Ekran podsumowania głosów ===== */
     #summary-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
- 
+
     .summary-body { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 35px 40px; }
     .summary-inner { max-width: 1400px; margin: 0 auto; }
- 
+
     .summary-intro {
       display: flex;
       flex-direction: column;
@@ -610,9 +610,9 @@
       gap: 18px;
       margin-bottom: 30px;
     }
- 
+
     .summary-stats { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
- 
+
     .stat {
       min-width: 170px;
       padding: 14px 26px;
@@ -621,7 +621,7 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 12px;
     }
- 
+
     .stat-val {
       display: block;
       font-family: 'Cinzel', serif;
@@ -630,7 +630,7 @@
       letter-spacing: 2px;
       color: #f3e5ab;
     }
- 
+
     .stat-label {
       display: block;
       margin-top: 6px;
@@ -639,10 +639,10 @@
       letter-spacing: 2.5px;
       color: #a89f91;
     }
- 
+
     .stat-boost { min-width: 260px; }
     .stat-boost .stat-val { font-size: 18px; line-height: 1.3; padding-top: 6px; color: #d4af37; }
- 
+
     .summary-hint {
       max-width: 720px;
       text-align: center;
@@ -654,15 +654,15 @@
       border-radius: 10px;
       padding: 12px 18px;
     }
- 
+
     .summary-hint strong { color: #d4af37; }
- 
+
     #summary-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 22px;
     }
- 
+
     .summary-card {
       display: flex;
       flex-direction: column;
@@ -673,15 +673,15 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
- 
+
     .summary-card:hover { border-color: rgba(212, 175, 55, 0.5); }
     .summary-card.empty { opacity: 0.65; }
- 
+
     .summary-card.boosted {
       border-color: #d4af37;
       box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), 0 10px 24px rgba(0, 0, 0, 0.55);
     }
- 
+
     .sc-thumb {
       position: relative;
       width: 100%;
@@ -693,7 +693,7 @@
       color: #4a3f2b;
       font-size: 44px;
     }
- 
+
     .sc-thumb::after {
       content: '';
       position: absolute;
@@ -701,7 +701,7 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 45%);
       pointer-events: none;
     }
- 
+
     .sc-cat {
       position: absolute;
       top: 10px;
@@ -717,7 +717,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
     }
- 
+
     .sc-ribbon {
       position: absolute;
       top: 10px;
@@ -732,7 +732,7 @@
       letter-spacing: 1.5px;
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
     }
- 
+
     .sc-body {
       display: flex;
       align-items: center;
@@ -740,7 +740,7 @@
       gap: 12px;
       padding: 14px 16px 4px;
     }
- 
+
     .sc-pick {
       min-width: 0;
       font-size: 17px;
@@ -750,7 +750,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
- 
+
     .sc-pts {
       flex-shrink: 0;
       padding: 5px 10px;
@@ -762,13 +762,13 @@
       font-weight: 800;
       letter-spacing: 1px;
     }
- 
+
     .summary-card.boosted .sc-pts {
       background: linear-gradient(135deg, #f3e5ab, #d4af37);
       border-color: #f3e5ab;
       color: #0a0a0a;
     }
- 
+
     .btn-boost {
       margin: 12px 16px 16px;
       padding: 12px;
@@ -783,48 +783,48 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
- 
+
     .btn-boost:hover:not(:disabled) { border-color: #d4af37; background: #2e281d; }
- 
+
     .summary-card.boosted .btn-boost {
       background: linear-gradient(135deg, #f3e5ab, #d4af37);
       border-color: #f3e5ab;
       color: #0a0a0a;
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
     }
- 
+
     .btn-boost:disabled { opacity: 0.4; cursor: not-allowed; }
- 
+
     @keyframes cardFade {
       from { opacity: 0; }
       to   { opacity: 1; }
     }
- 
+
     @keyframes boostGlow {
       from { border-color: #29241c; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); }
     }
- 
+
     #summary-list.enter .summary-card {
       animation: cardFade 0.45s ease-out backwards;
       animation-delay: calc(var(--i, 0) * 30ms);
     }
- 
+
     .summary-card.pop { animation: boostGlow 0.5s ease-out; }
- 
+
     #summary-status { max-width: 46%; font-size: 12px; line-height: 1.4; color: #a89f91; text-align: center; }
     #summary-status.done { color: #f3e5ab; font-weight: 700; }
     #summary-status.error { color: #ff9a9a; }
- 
+
     @media (max-width: 700px) {
       .summary-body { padding: 20px 16px 32px; }
       #summary-list { grid-template-columns: 1fr; }
     }
- 
+
     @media (prefers-reduced-motion: reduce) {
       #summary-list.enter .summary-card,
       .summary-card.pop { animation: none !important; }
     }
- 
+
     /* ===== Zasłona kafelków ===== */
     .tile-cover {
       position: absolute;
@@ -839,7 +839,7 @@
       background: radial-gradient(circle at 50% 40%, #2a241a 0%, #0d0b08 80%);
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
- 
+
     .tile-cover::before {
       content: '';
       position: absolute;
@@ -848,7 +848,7 @@
       border-radius: 8px;
       pointer-events: none;
     }
- 
+
     .cover-num {
       font-family: 'Cinzel', serif;
       font-size: clamp(30px, 3.6vw, 52px);
@@ -857,7 +857,7 @@
       color: #d4af37;
       text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
     }
- 
+
     .cover-hint {
       font-size: 10px;
       font-weight: 800;
@@ -865,22 +865,22 @@
       color: #a89f91;
       transition: color 0.25s ease;
     }
- 
+
     .nominee-card:hover .cover-hint { color: #f3e5ab; }
- 
+
     .nominee-card.revealed .tile-cover {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
- 
+
     @media (prefers-reduced-motion: reduce) {
       .tile-cover { transition: none; }
     }
- 
+
     /* ===== Logowanie przez Discord ===== */
     .auth-box { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
- 
+
     .btn-discord {
       display: inline-flex;
       align-items: center;
@@ -898,10 +898,10 @@
       cursor: pointer;
       transition: box-shadow 0.2s ease;
     }
- 
+
     .btn-discord:hover { box-shadow: 0 0 18px rgba(212, 175, 55, 0.5); }
     .btn-discord svg { width: 22px; height: 22px; flex-shrink: 0; }
- 
+
     .auth-chip {
       display: inline-flex;
       align-items: center;
@@ -911,11 +911,11 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 40px;
     }
- 
+
     .auth-avatar { width: 34px; height: 34px; border-radius: 50%; background: #241f17; }
     .auth-name { font-size: 13px; font-weight: 700; color: #e8e2d5; }
     .auth-name strong { color: #f3e5ab; }
- 
+
     .auth-logout {
       padding: 7px 14px;
       background: transparent;
@@ -929,11 +929,11 @@
       cursor: pointer;
       transition: 0.2s;
     }
- 
+
     .auth-logout:hover { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
- 
+
     .auth-hint { min-height: 18px; margin-top: 14px; font-size: 12px; font-weight: 700; color: #e8c872; }
- 
+
     .btn-admin {
       padding: 10px 18px;
       background: transparent;
@@ -947,14 +947,14 @@
       cursor: pointer;
       transition: 0.2s;
     }
- 
+
     .btn-admin:hover { background: rgba(212, 175, 55, 0.12); border-color: #d4af37; }
- 
+
     /* ===== Panel admina ===== */
     #admin-screen { display: none; flex: 1; flex-direction: column; min-height: 0; }
- 
+
     .admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-bottom: 22px; }
- 
+
     .admin-btn {
       padding: 11px 20px;
       background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
@@ -968,10 +968,10 @@
       cursor: pointer;
       transition: box-shadow 0.2s ease;
     }
- 
+
     .admin-btn:hover:not(:disabled) { box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
     .admin-btn:disabled { opacity: 0.4; cursor: not-allowed; }
- 
+
     .admin-field {
       display: flex;
       align-items: center;
@@ -982,7 +982,7 @@
       color: #a89f91;
       text-transform: uppercase;
     }
- 
+
     .admin-field select {
       background: #241f17;
       color: #f3e5ab;
@@ -993,19 +993,19 @@
       font-size: 12px;
       font-weight: 700;
     }
- 
+
     .admin-note { text-align: center; min-height: 18px; margin: 6px 0 24px; font-size: 12px; color: #a89f91; }
     .admin-note.error { color: #ff9a9a; }
- 
+
     #admin-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; }
- 
+
     .res-card {
       background: #0f0d0a;
       border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 14px;
       padding: 16px 18px;
     }
- 
+
     .res-title {
       margin-bottom: 14px;
       font-family: 'Cinzel', serif;
@@ -1015,11 +1015,11 @@
       color: #f3e5ab;
       text-transform: uppercase;
     }
- 
+
     .res-row { margin-bottom: 11px; }
     .res-line { display: flex; align-items: baseline; gap: 10px; font-size: 13px; }
     .res-rank { width: 20px; flex-shrink: 0; font-size: 11px; font-weight: 800; color: #a89f91; }
- 
+
     .res-name {
       flex: 1;
       min-width: 0;
@@ -1029,19 +1029,19 @@
       font-weight: 700;
       color: #e8e2d5;
     }
- 
+
     .res-pts { font-weight: 800; color: #d4af37; }
     .res-boost { margin-left: 6px; font-size: 10px; font-weight: 700; color: #a89f91; }
- 
+
     .res-bar { height: 6px; margin: 5px 0 0 30px; background: #2a251c; border-radius: 3px; overflow: hidden; }
     .res-bar i { display: block; height: 100%; background: linear-gradient(90deg, #aa7c11, #d4af37); }
- 
+
     .res-row.lead .res-name { color: #ffffff; }
     .res-row.lead .res-bar i { background: linear-gradient(90deg, #d4af37, #f3e5ab); }
- 
+
     .res-recent { font-size: 12px; color: #c9c1b3; line-height: 1.9; }
     .res-recent span { color: #a89f91; }
- 
+
     /* ===== Lista głosujących ===== */
     .voters-card {
       margin-top: 18px;
@@ -1050,13 +1050,13 @@
       border-radius: 14px;
       padding: 16px 18px;
     }
- 
+
     .voters-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
     }
- 
+
     .voters-table th {
       text-align: left;
       padding: 8px 10px;
@@ -1067,34 +1067,34 @@
       text-transform: uppercase;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
     }
- 
+
     .voters-table td {
       padding: 9px 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       color: #e8e2d5;
       vertical-align: middle;
     }
- 
+
     .voters-table tr:last-child td { border-bottom: none; }
- 
+
     .voter-id {
       font-family: 'Montserrat', monospace;
       font-size: 11px;
       color: #a89f91;
       white-space: nowrap;
     }
- 
+
     .voter-name {
       font-weight: 700;
       color: #f3e5ab;
     }
- 
+
     .voter-date {
       font-size: 11px;
       color: #a89f91;
       white-space: nowrap;
     }
- 
+
     .btn-delete-vote {
       padding: 6px 12px;
       background: transparent;
@@ -1109,17 +1109,17 @@
       transition: 0.2s;
       white-space: nowrap;
     }
- 
+
     .btn-delete-vote:hover:not(:disabled) {
       background: rgba(255, 100, 100, 0.15);
       border-color: #ff6b6b;
     }
- 
+
     .btn-delete-vote:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
- 
+
     @media (max-width: 700px) {
       .voters-table th:nth-child(1),
       .voters-table td:nth-child(1) { display: none; }
@@ -1180,14 +1180,14 @@
   </style>
 </head>
 <body>
- 
+
   <div class="top-ticker">
     <span>PLEBISCYT KLIPÓW ROKU ✦</span>
     <span>PLEBISCYT KLIPÓW ROKU ✦</span>
     <span>PLEBISCYT KLIPÓW ROKU ✦</span>
     <span>PLEBISCYT KLIPÓW ROKU ✦</span>
   </div>
- 
+
   <main id="home-screen">
     <div></div>
     <div class="brand-logo-container">
@@ -1201,7 +1201,7 @@
       </div>
       <div class="sub-edition">II Edycja corocznego plebiscytu</div>
     </div>
- 
+
     <div>
       <p style="color: #dcd6cd; margin-bottom: 20px;">Zagłosuj na swoich faworytów w plebiscycie!</p>
       <div class="auth-box" id="auth-box"></div>
@@ -1215,42 +1215,42 @@
       <span>TYSKIE</span>
     </div>
   </main>
- 
+
   <div id="voting-screen">
     <header class="voting-header">
       <button class="btn-back-home" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
       <h1 class="category-title" id="display-category-title">GIF ROKU</h1>
       <div class="mini-logo">KLIPY ROKU 2026</div>
     </header>
- 
+
     <div class="voting-body">
       <div id="categories-container"></div>
       <div id="category-splash" aria-hidden="true"></div>
     </div>
- 
+
     <footer class="voting-footer">
       <div class="footer-navigation">
         <button class="nav-arrow-btn" id="prev-btn" onclick="navigateCategory(-1)">◀ POPRZEDNIA KATEGORIA</button>
- 
+
         <div class="stepper">
           <span class="stepper-text" id="stepper-text">1 / 18</span>
           <div class="stepper-bars" id="stepper-ticks"></div>
         </div>
- 
+
         <button class="btn-next-cat" id="next-btn" onclick="navigateCategory(1)">
           NASTĘPNA KATEGORIA ▶
         </button>
       </div>
     </footer>
   </div>
- 
+
   <div id="summary-screen">
     <header class="voting-header">
       <button class="btn-back-home" id="summary-back-btn" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
       <h1 class="category-title">TWOJE GŁOSY</h1>
       <div class="mini-logo">KLIPY ROKU 2026</div>
     </header>
- 
+
     <div class="summary-body">
       <div class="summary-inner">
         <div class="summary-intro">
@@ -1270,21 +1270,21 @@
         </div>
       </div>
     </div>
- 
+
     <footer class="voting-footer">
       <button class="nav-arrow-btn" onclick="goToHome()">STRONA GŁÓWNA</button>
       <div id="summary-status"></div>
       <button class="btn-next-cat" id="submit-btn" onclick="submitVotes()">ZATWIERDŹ GŁOSY ✔</button>
     </footer>
   </div>
- 
+
   <div id="admin-screen">
     <header class="voting-header">
       <button class="btn-back-home" onclick="goToHome()">◀ STRONA GŁÓWNA</button>
       <h1 class="category-title">PANEL ADMINA</h1>
       <div class="mini-logo">KLIPY ROKU 2026</div>
     </header>
- 
+
     <div class="summary-body">
       <div class="summary-inner">
         <div class="admin-toolbar">
@@ -1310,7 +1310,7 @@
       </div>
     </div>
   </div>
- 
+
   <div id="media-overlay" onclick="if(event.target===this) closeOverlay()">
     <div class="overlay-inner">
       <div class="overlay-header">
@@ -1320,10 +1320,10 @@
       <div class="overlay-media" id="overlay-media"></div>
     </div>
   </div>
- 
+
   <!-- Konfiguracja z wrażliwymi danymi (musi być przed głównym skryptem) -->
   <script src="config.js"></script>
- 
+
   <script>
     // ===== Wczytanie konfiguracji z config.js =====
     const CFG = window.APP_CONFIG || {};
@@ -1339,15 +1339,39 @@
     const DISCORD_REDIRECT_URI = DISCORD_REDIRECT_URI_OVERRIDE || (location.origin + location.pathname);
     const DISCORD_CONFIGURED = !!DISCORD_CLIENT_ID;
     const JSONBIN_CONFIGURED = !!(JSONBIN_BIN_ID && JSONBIN_KEY);
- 
-    // Pomocnicze obrazy SVG dla wygasłych linków Discord (404)
-    const SVG_HYTALE = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='34' text-anchor='middle' dominant-baseline='middle'>Serwer Hytale</text></svg>");
-    const SVG_AFRYKA = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='34' text-anchor='middle' dominant-baseline='middle'>Afryka 2</text></svg>");
-    const SVG_KATARZYNA = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Katarzyna Siemaszko</text></svg>");
-    const SVG_R5 = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Turniej Dirt Rally (Grupa A)</text></svg>");
-    const SVG_A = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Turniej Dirt Rally (R5)</text></svg>");
-    const SVG_MC = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Serwer Minecraft</text></svg>");
-    const SVG_CS = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='#1c1813'/><text x='50%' y='50%' fill='#d4af37' font-family='sans-serif' font-size='30' text-anchor='middle' dominant-baseline='middle'>Showmatch CS 1.6</text></svg>");
+
+    // ===== Jednolity generator etykiet SVG =====
+    // Wszystkie kafelki EVENT ROKU mają teraz identyczny rozmiar fontu,
+    // identyczne współrzędne środka i ten sam baseline — tekst jest zawsze
+    // idealnie wyśrodkowany w pionie i poziomie.
+    function svgLabel(text) {
+      const svg =
+        "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'>" +
+          "<defs>" +
+            "<radialGradient id='g' cx='50%' cy='40%' r='80%'>" +
+              "<stop offset='0%' stop-color='#2a241a'/>" +
+              "<stop offset='100%' stop-color='#0d0b08'/>" +
+            "</radialGradient>" +
+          "</defs>" +
+          "<rect width='800' height='450' fill='url(#g)'/>" +
+          "<rect x='18' y='18' width='764' height='414' rx='14' fill='none' stroke='#d4af37' stroke-opacity='0.35' stroke-width='1.5'/>" +
+          "<text x='400' y='225' fill='#f3e5ab' font-family='Montserrat, Arial, sans-serif' " +
+                "font-size='34' font-weight='800' letter-spacing='1.5' " +
+                "text-anchor='middle' dominant-baseline='central'>" +
+            text +
+          "</text>" +
+        "</svg>";
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    // Etykiety EVENT ROKU (wszystkie z jednego szablonu = spójny wygląd)
+    const SVG_HYTALE    = svgLabel("Serwer Hytale");
+    const SVG_AFRYKA    = svgLabel("Afryka 2");
+    const SVG_KATARZYNA = svgLabel("Katarzyna Siemaszko");
+    const SVG_R5        = svgLabel("Turniej Dirt Rally (R5)");
+    const SVG_A         = svgLabel("Turniej Dirt Rally (Grupa A)");
+    const SVG_MC        = svgLabel("Serwer Minecraft");
+    const SVG_CS        = svgLabel("Showmatch CS 1.6");
 
     const CATEGORIES = [
       { title: "GRA ROKU", clips: [
@@ -1361,7 +1385,7 @@
         { name: "Gone Fishing", type: "image", url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3645890/c252196c0f0978d1654a551080a347fe9150136e/header.jpg?t=1792492815" },
         { name: "Minecraft", type: "image", url: "https://gaming-cdn.com/images/products/12567/orig/minecraft-java-bedrock-edition-pc-cover.jpg?v=1768710858" },
       ]},
-      
+
       { title: "GIF ROKU", clips: [
         { name: "LOW CORTISOL", url: "https://media.discordapp.net/attachments/1355838738680512607/1473035299918581904/image.gif?ex=6b2cc6c7&is=6b2b7547&hm=106bf7d641f5d2adcf6e7b192c50d0fb0de14e68ae99b4a2d0140254cca18083" },
         { name: "Dziękuję", url: "https://media.discordapp.net/attachments/1555296209051320470/1574529202458468402/image.gif?ex=6b2cde57&is=6b2b8cd7&hm=5dce7135423ba8fdd34e8429105ae789a19001e630de8ed7a66a280a7993c4f9" },
@@ -1373,25 +1397,25 @@
         { name: "GOD BLESS LUBATÓWKA", url: "https://media.discordapp.net/attachments/1355838738680512607/1472215481938345994/26FB6A0D-65BC-4551-BB5C-05E34B43C90B.gif?ex=6b2c6e43&is=6b2b1cc3&hm=61296475e3840bf83251b9296f9a272181c491277a10205941c049909a615d82" },
         { name: "Ja pytałem", url: "https://media.discordapp.net/attachments/1356735821738414142/1544423743445799022/4787_1.gif?ex=6b2cc4f2&is=6b2b7372&hm=9616866af5bdc2c4f994b3693b4ec809877ee24807f23e06248249ac7cb54b44" },
       ]},
-  
+
       { title: "GRA ROBLOX ROKU", clips: [
-        { name: "Wyboisty Lot", url: "https://i.ytimg.com/vi/q4C-9GAYSI8/maxresdefault.jpg" },
-        { name: "Work at a Pizza Place", url: "https://cdn.nichesites.pikoya.com/new_robloxgo_com/images/games/78430/gallery/110903_thumb.jpg" },
-        { name: "FATHOM", url: "https://i.ytimg.com/vi/-J6FVT9c9RE/maxresdefault.jpg" },
-        { name: "Exit 8", url: "https://i.ytimg.com/vi/tVQCYTY1_V4/maxresdefault.jpg" },
-        { name: "Paint and Seek", url: "https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/paint_and_seek_codes_june_2026_hero_db05c7cedb.webp" },
-        { name: "Backseat Rally", url: "https://assetsio.gnwcdn.com/backseatrally_guide_header.jpg?width=690&quality=85&format=jpg&dpr=3&auto=webp" },
-        { name: "ChinaSide Tycoon", url: "https://twinfinite.net/wp-content/uploads/2026/09/chinaside-tycoon-codes.jpg?fit=1200%2C675" },
-        { name: "K2 Climbing Simulator", url: "https://assetsio.gnwcdn.com/K2-Climbing-Simulation.webp?width=1200&height=630&fit=crop&enable=upscale&auto=webp" },
-        { name: "MotoLegends", url: "https://i.ytimg.com/vi/oB15-rZ35Ic/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFj7jqjWBA0xpj2RKLcl0yhZKhMw" }
+        { name: "Wyboisty Lot", type: "image", url: "https://i.ytimg.com/vi/q4C-9GAYSI8/maxresdefault.jpg" },
+        { name: "Work at a Pizza Place", type: "image", url: "https://cdn.nichesites.pikoya.com/new_robloxgo_com/images/games/78430/gallery/110903_thumb.jpg" },
+        { name: "FATHOM", type: "image", url: "https://i.ytimg.com/vi/-J6FVT9c9RE/maxresdefault.jpg" },
+        { name: "Exit 8", type: "image", url: "https://i.ytimg.com/vi/tVQCYTY1_V4/maxresdefault.jpg" },
+        { name: "Paint and Seek", type: "image", url: "https://games.gg/cdn-cgi/image/width=1920,quality=75,format=auto,fit=scale-down,metadata=none,onerror=redirect/https://assets.games.gg/paint_and_seek_codes_june_2026_hero_db05c7cedb.webp" },
+        { name: "Backseat Rally", type: "image", url: "https://assetsio.gnwcdn.com/backseatrally_guide_header.jpg?width=690&quality=85&format=jpg&dpr=3&auto=webp" },
+        { name: "ChinaSide Tycoon", type: "image", url: "https://twinfinite.net/wp-content/uploads/2026/09/chinaside-tycoon-codes.jpg?fit=1200%2C675" },
+        { name: "K2 Climbing Simulator", type: "image", url: "https://assetsio.gnwcdn.com/K2-Climbing-Simulation.webp?width=1200&height=630&fit=crop&enable=upscale&auto=webp" },
+        { name: "MotoLegends", type: "image", url: "https://i.ytimg.com/vi/oB15-rZ35Ic/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFj7jqjWBA0xpj2RKLcl0yhZKhMw" }
       ]},
       { title: "EVENT ROKU", clips: [
         { name: "Serwer Hytale", type: "image", url: SVG_HYTALE },
-        { name: "Turniej Dirt Rally (R5)", url: SVG_R5 },
+        { name: "Turniej Dirt Rally (R5)", type: "image", url: SVG_R5 },
         { name: "Afryka 2", type: "image", url: SVG_AFRYKA },
-        { name: "Showmatch CS 1.6", url: SVG_CS },
-        { name: "Turniej Dirt Rally (Grupa A)", url: SVG_A },
-        { name: "Serwer Minecraft", url: SVG_MC },
+        { name: "Showmatch CS 1.6", type: "image", url: SVG_CS },
+        { name: "Turniej Dirt Rally (Grupa A)", type: "image", url: SVG_A },
+        { name: "Serwer Minecraft", type: "image", url: SVG_MC },
       ]},
       { title: "CHAOS ROKU", clips: [
         { name: "D4xan", url: "https://www.youtube.com/embed/ajDySgcW81c?si=dRh31sJl5474tR3d" },
@@ -1570,21 +1594,21 @@
         { name: "Klip 9", url: "https://www.youtube-nocookie.com/embed/kJQP7kiw5Fk" }
       ]}
     ];
- 
+
     let currentIndex = 0;
     let views = [];
     const totalCategories = CATEGORIES.length;
- 
+
     // ===== Stan głosowania =====
     let votes = {};
     let boostCategory = null;
     let submitted = false;
     const STORAGE_KEY = 'klipyRoku2026';
- 
+
     function saveState() {
       try { localStorage.setItem(stateKey(), JSON.stringify({ votes, boostCategory, submitted })); } catch (e) {}
     }
- 
+
     function loadState() {
       try {
         const raw = localStorage.getItem(stateKey());
@@ -1595,62 +1619,65 @@
         submitted = !!d.submitted;
       } catch (e) {}
     }
- 
+
     function refreshStartButton() {
       document.querySelector('.btn-start').textContent = submitted ? 'Zobacz swoje głosy' : 'Rozpocznij Głosowanie';
     }
- 
+
+    // POPRAWIONE: rozpoznaje też data:image/... (SVG inline)
     function isImageClip(clip) {
-      return clip.type === 'image' || /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(clip.url);
+      return clip.type === 'image'
+        || /^data:image\//i.test(clip.url)
+        || /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(clip.url);
     }
- 
+
     function getThumb(clip) {
       if (isImageClip(clip)) return clip.url;
       const m = clip.url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/);
       return m ? `https://img.youtube.com/vi/${m[1]}/mqdefault.jpg` : '';
     }
- 
+
     // ===== Logowanie przez Discord =====
     const USER_KEY = STORAGE_KEY + ':user';
     const OAUTH_STATE_KEY = STORAGE_KEY + ':oauthState';
     let currentUser = null;
- 
+
     function stateKey() {
       return STORAGE_KEY + ':' + (currentUser ? currentUser.id : 'guest');
     }
- 
+
     function resetVoteState() {
       votes = {};
       boostCategory = null;
       submitted = false;
       revealed.clear();
     }
- 
+
     function avatarUrl(u) {
       if (u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`;
       let idx = 0;
       try { idx = Number((BigInt(u.id) >> 22n) % 6n); } catch (e) {}
       return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
     }
- 
+
     function showAuthHint(text) {
       document.getElementById('auth-hint').textContent = text || '';
     }
- 
+
     function renderAuth() {
       const box = document.getElementById('auth-box');
       box.innerHTML = '';
- 
+
       if (currentUser) {
         showAuthHint('');
         const chip = document.createElement('div');
         chip.className = 'auth-chip';
- 
+
         const img = document.createElement('img');
         img.className = 'auth-avatar';
         img.src = avatarUrl(currentUser);
         img.alt = '';
- 
+
         const name = document.createElement('span');
         name.className = 'auth-name';
         name.append('Zalogowano jako ');
@@ -1659,18 +1686,18 @@
         name.appendChild(strong);
         name.title = 'ID Discord: ' + currentUser.id;
         console.info('Twoje ID Discord (do ADMIN_IDS):', currentUser.id);
- 
+
         const out = document.createElement('button');
         out.type = 'button';
         out.className = 'auth-logout';
         out.textContent = 'WYLOGUJ';
         out.addEventListener('click', discordLogout);
- 
+
         chip.appendChild(img);
         chip.appendChild(name);
         chip.appendChild(out);
         box.appendChild(chip);
- 
+
         if (isAdmin()) {
           const adm = document.createElement('button');
           adm.type = 'button';
@@ -1688,7 +1715,7 @@
         box.appendChild(btn);
       }
     }
- 
+
     function discordLogin() {
       if (!DISCORD_CONFIGURED) {
         alert('Logowanie przez Discord nie jest jeszcze skonfigurowane.\n\nWpisz Client ID aplikacji Discord w pliku config.js.');
@@ -1718,7 +1745,7 @@
       });
       location.href = 'https://discord.com/oauth2/authorize?' + params.toString();
     }
- 
+
     function setUser(u) {
       currentUser = u;
       try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (e) {}
@@ -1728,7 +1755,7 @@
       renderAuth();
       syncVoteStateFromServer();
     }
- 
+
     function discordLogout() {
       currentUser = null;
       try { localStorage.removeItem(USER_KEY); } catch (e) {}
@@ -1737,25 +1764,25 @@
       refreshStartButton();
       renderAuth();
     }
- 
+
     async function handleDiscordCallback() {
       if (!location.hash.includes('access_token')) return;
       const p = new URLSearchParams(location.hash.slice(1));
       const token = p.get('access_token');
       const state = p.get('state');
       history.replaceState(null, '', location.pathname + location.search);
- 
+
       let expected = null;
       try {
         expected = sessionStorage.getItem(OAUTH_STATE_KEY);
         sessionStorage.removeItem(OAUTH_STATE_KEY);
       } catch (e) {}
- 
+
       if (!token || !expected || state !== expected) {
         showAuthHint('Logowanie nie powiodło się. Spróbuj ponownie.');
         return;
       }
- 
+
       try {
         const res = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + token } });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1765,7 +1792,7 @@
         showAuthHint('Nie udało się pobrać profilu z Discorda. Spróbuj ponownie.');
       }
     }
- 
+
     async function initAuth() {
       try {
         const raw = localStorage.getItem(USER_KEY);
@@ -1777,7 +1804,7 @@
       await handleDiscordCallback();
       if (currentUser) syncVoteStateFromServer();
     }
- 
+
     // ===== CENTRALNY MENEDŻER ZAPYTAŃ DO JSONBIN + PROXY AWARYJNE =====
     const PROXY_BUILDERS = [
       { name: 'corsproxy.io', supportsWrite: true, build: url => 'https://corsproxy.io/?url=' + encodeURIComponent(url) },
@@ -1918,7 +1945,7 @@
       d.closed = !!d.closed;
       return d;
     }
- 
+
     async function throwBinError(res) {
       let body = '';
       try { body = await res.text(); } catch (e) {}
@@ -1927,7 +1954,7 @@
       err.body = body;
       throw err;
     }
- 
+
     function describeBinError(e) {
       console.error('Błąd JSONBin:', e);
       if (e && e.status === 401) return 'Klucz JSONBin nieprawidłowy lub wygasły (401).';
@@ -1939,7 +1966,7 @@
       }
       return 'Błąd sieci lub połączenia (sprawdź proxy/rozszerzenia). Szczegóły w konsoli.';
     }
- 
+
     // ===== Weryfikacja stanu głosu po stronie serwera =====
     async function syncVoteStateFromServer() {
       if (!JSONBIN_CONFIGURED || !currentUser) return;
@@ -1960,7 +1987,7 @@
         console.warn('Nie udało się zweryfikować stanu głosu:', e);
       }
     }
- 
+
     // ===== Zapis i liczenie głosów =====
     function encodeEntry() {
       let vs = '';
@@ -2005,37 +2032,37 @@
       }
       alert('Kod głosu skopiowany do schowka. Wyślij go administratorowi.');
     }
- 
+
     function requireLogin() {
       if (currentUser) return true;
       showAuthHint(DISCORD_CONFIGURED ? 'Zaloguj się przez Discord, aby zagłosować.' : 'Logowanie przez Discord nie jest skonfigurowane.');
       return false;
     }
- 
+
     function isAdmin() {
       return !!currentUser && ADMIN_IDS.map(String).includes(String(currentUser.id));
     }
- 
+
     // ===== Panel admina =====
     let adminTimer = null;
     let adminData = null;
     let adminBusy = false;
     let adminInterval = 60;
     let adminLastActivity = Date.now();
- 
+
     ['mousemove', 'keydown', 'click', 'touchstart'].forEach(ev =>
       document.addEventListener(ev, () => { adminLastActivity = Date.now(); }, { passive: true }));
- 
+
     function adminVisible() {
       return document.getElementById('admin-screen').style.display === 'flex';
     }
- 
+
     function setAdminNote(text, isError) {
       const n = document.getElementById('admin-note');
       n.textContent = text || '';
       n.className = 'admin-note' + (isError ? ' error' : '');
     }
- 
+
     function showAdmin() {
       if (!isAdmin()) return;
       document.getElementById('home-screen').style.display = 'none';
@@ -2049,21 +2076,21 @@
       refreshAdmin(false);
       startAdminPolling();
     }
- 
+
     function stopAdminPolling() {
       if (adminTimer) { clearInterval(adminTimer); adminTimer = null; }
     }
- 
+
     function startAdminPolling() {
       stopAdminPolling();
       if (adminInterval > 0) adminTimer = setInterval(adminTick, adminInterval * 1000);
     }
- 
+
     function changeAdminInterval(v) {
       adminInterval = Number(v) || 0;
       startAdminPolling();
     }
- 
+
     function adminTick() {
       if (document.hidden || !adminVisible()) return;
       if (Date.now() - adminLastActivity > 5 * 60 * 1000) {
@@ -2072,7 +2099,7 @@
       }
       refreshAdmin(false);
     }
- 
+
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && adminVisible() && adminInterval > 0) {
         if (Date.now() - BinManager.cache.at > adminInterval * 1000) {
@@ -2080,7 +2107,7 @@
         }
       }
     });
- 
+
     async function refreshAdmin(manual) {
       if (!JSONBIN_CONFIGURED || adminBusy) return;
       adminBusy = true;
@@ -2122,7 +2149,7 @@
         setAdminNote('Nie udało się zaimportować głosu: ' + err.message, true);
       }
     }
- 
+
     function computeResults(data) {
       const res = CATEGORIES.map(cat => ({ counts: cat.clips.map(() => 0), boosts: cat.clips.map(() => 0) }));
       let voters = 0;
@@ -2142,7 +2169,7 @@
       });
       return { res, voters };
     }
- 
+
     function renderAdmin() {
       const data = adminData;
       const stats = document.getElementById('admin-stats');
@@ -2150,9 +2177,9 @@
       stats.innerHTML = '';
       box.innerHTML = '';
       if (!data) return;
- 
+
       const { res, voters } = computeResults(data);
- 
+
       const addStat = (val, label) => {
         const d = document.createElement('div');
         d.className = 'stat';
@@ -2170,9 +2197,9 @@
       addStat(data.closed ? 'ZAMKNIĘTE' : 'OTWARTE', 'GŁOSOWANIE');
       addStat(new Date(BinManager.cache.at).toLocaleTimeString('pl-PL'), 'OSTATNIE ODŚWIEŻENIE');
       addStat(String(BinManager.requestCount), 'ZAPYTANIA W TEJ SESJI');
- 
+
       document.getElementById('admin-close-btn').textContent = data.closed ? 'OTWÓRZ GŁOSOWANIE' : 'ZAMKNIJ GŁOSOWANIE';
- 
+
       CATEGORIES.forEach((cat, ci) => {
         const items = cat.clips.map((clip, k) => ({
           name: clip.name,
@@ -2181,18 +2208,18 @@
           pts: res[ci].counts[k] + res[ci].boosts[k]
         })).sort((a, b) => b.pts - a.pts);
         const max = Math.max(1, items[0].pts);
- 
+
         const card = document.createElement('div');
         card.className = 'res-card';
         const title = document.createElement('div');
         title.className = 'res-title';
         title.textContent = cat.title;
         card.appendChild(title);
- 
+
         items.forEach((it, idx) => {
           const row = document.createElement('div');
           row.className = 'res-row' + (idx === 0 && it.pts > 0 ? ' lead' : '');
- 
+
           const line = document.createElement('div');
           line.className = 'res-line';
           const rank = document.createElement('span');
@@ -2213,21 +2240,21 @@
           line.appendChild(rank);
           line.appendChild(name);
           line.appendChild(pts);
- 
+
           const bar = document.createElement('div');
           bar.className = 'res-bar';
           const fill = document.createElement('i');
           fill.style.width = (it.pts / max * 100) + '%';
           bar.appendChild(fill);
- 
+
           row.appendChild(line);
           row.appendChild(bar);
           card.appendChild(row);
         });
- 
+
         box.appendChild(card);
       });
- 
+
       const recent = Object.values(data.votes)
         .filter(e => Array.isArray(e))
         .sort((a, b) => (b[3] || 0) - (a[3] || 0))
@@ -2251,26 +2278,26 @@
       });
       rc.appendChild(list);
       box.appendChild(rc);
- 
+
       renderVotersList(data);
     }
- 
+
     function renderVotersList(data) {
       const container = document.getElementById('admin-voters');
       container.innerHTML = '';
       if (!data || !data.votes) return;
- 
+
       const entries = Object.entries(data.votes)
         .filter(([id, e]) => Array.isArray(e))
         .sort((a, b) => (b[1][3] || 0) - (a[1][3] || 0));
- 
+
       const card = document.createElement('div');
       card.className = 'voters-card';
       const title = document.createElement('div');
       title.className = 'res-title';
       title.textContent = 'WSZYSCY GŁOSUJĄCY (' + entries.length + ')';
       card.appendChild(title);
- 
+
       if (!entries.length) {
         const empty = document.createElement('div');
         empty.className = 'res-recent';
@@ -2279,10 +2306,10 @@
         container.appendChild(card);
         return;
       }
- 
+
       const table = document.createElement('table');
       table.className = 'voters-table';
- 
+
       const thead = document.createElement('thead');
       const headRow = document.createElement('tr');
       ['ID Discord', 'Nazwa', 'Data głosu', 'Akcja'].forEach(h => {
@@ -2292,26 +2319,26 @@
       });
       thead.appendChild(headRow);
       table.appendChild(thead);
- 
+
       const tbody = document.createElement('tbody');
       entries.forEach(([id, e]) => {
         const tr = document.createElement('tr');
- 
+
         const tdId = document.createElement('td');
         tdId.className = 'voter-id';
         tdId.textContent = id;
         tr.appendChild(tdId);
- 
+
         const tdName = document.createElement('td');
         tdName.className = 'voter-name';
         tdName.textContent = e[0] || '—';
         tr.appendChild(tdName);
- 
+
         const tdDate = document.createElement('td');
         tdDate.className = 'voter-date';
         tdDate.textContent = new Date((e[3] || 0) * 1000).toLocaleString('pl-PL');
         tr.appendChild(tdDate);
- 
+
         const tdAction = document.createElement('td');
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
@@ -2321,19 +2348,19 @@
         delBtn.addEventListener('click', () => deleteVote(id, e[0] || id));
         tdAction.appendChild(delBtn);
         tr.appendChild(tdAction);
- 
+
         tbody.appendChild(tr);
       });
       table.appendChild(tbody);
- 
+
       card.appendChild(table);
       container.appendChild(card);
     }
- 
+
     async function deleteVote(userId, displayName) {
       if (!isAdmin() || !JSONBIN_CONFIGURED) return;
       if (!confirm('Usunąć głos użytkownika "' + displayName + '" (ID: ' + userId + ')?\n\nTej operacji nie można cofnąć.')) return;
- 
+
       try {
         const data = await BinManager.read(0, true);
         if (!data.votes || !(userId in data.votes)) {
@@ -2349,7 +2376,7 @@
         setAdminNote('Nie udało się usunąć głosu. ' + describeBinError(e), true);
       }
     }
- 
+
     async function toggleVotingClosed() {
       if (!JSONBIN_CONFIGURED || !isAdmin()) return;
       const next = !(adminData && adminData.closed);
@@ -2368,7 +2395,7 @@
         setAdminNote('Nie udało się zmienić statusu głosowania. ' + describeBinError(e), true);
       }
     }
- 
+
     function downloadResults() {
       if (!adminData) return;
       const blob = new Blob([JSON.stringify(adminData, null, 2)], { type: 'application/json' });
@@ -2378,44 +2405,44 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
- 
+
     // ===== Odsłanianie kafelków =====
     const revealed = new Set();
- 
+
     function revealCard(card, catIdx, clipIdx) {
       revealed.add(catIdx + ':' + clipIdx);
       card.classList.add('revealed');
       const f = card.querySelector('iframe');
       if (f && !f.getAttribute('src')) f.src = f.dataset.src;
     }
- 
+
     function buildCategories() {
       const container = document.getElementById('categories-container');
       container.innerHTML = '';
- 
+
       CATEGORIES.forEach((cat, idx) => {
         const section = document.createElement('section');
         section.className = 'category-view' + (idx === 0 ? ' active' : '');
         section.setAttribute('data-title', cat.title);
- 
+
         cat.clips.forEach((clip, i) => {
           const card = document.createElement('div');
           card.className = 'nominee-card';
           card.style.setProperty('--i', i);
- 
+
           card.addEventListener('click', function(e) {
             if (e.target.closest('.btn-expand')) return;
             if (!card.classList.contains('revealed')) { revealCard(card, idx, i); return; }
             selectCard(card, idx, i);
           });
- 
-          const isImage = clip.type === 'image' ||
-            /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(clip.url);
- 
+
+          // POPRAWIONE: korzystamy z isImageClip (obsługuje też data:image)
+          const isImage = isImageClip(clip);
+
           const media = isImage
             ? `<img src="${clip.url}" alt="${clip.name}">`
             : `<iframe data-src="${clip.url}" allowfullscreen allow="encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
- 
+
           card.innerHTML = `
             <div class="video-container">
               ${media}
@@ -2428,34 +2455,34 @@
               </div>
             </div>
           `;
- 
+
           const cover = document.createElement('div');
           cover.className = 'tile-cover';
           cover.innerHTML = `<span class="cover-num">${i + 1}</span><span class="cover-hint">KLIKNIJ, ABY ODSŁONIĆ</span>`;
           card.appendChild(cover);
           if (revealed.has(idx + ':' + i) || votes[idx] === i) card.classList.add('revealed');
- 
+
           if (votes[idx] === i) {
             card.classList.add('selected');
             card.querySelector('.vote-badge').innerText = '✔ TWÓJ GŁOS';
           }
- 
+
           const expandBtn = card.querySelector('.btn-expand');
           expandBtn.addEventListener('click', function(e) {
             e.stopPropagation();
             e.preventDefault();
             openOverlay(clip.url, clip.name, isImage);
           });
- 
+
           section.appendChild(card);
         });
- 
+
         container.appendChild(section);
       });
- 
+
       views = document.querySelectorAll('.category-view');
     }
- 
+
     function startVoting() {
       if (!requireLogin()) return;
       document.getElementById('home-screen').style.display = 'none';
@@ -2465,7 +2492,7 @@
       document.getElementById('voting-screen').style.display = 'flex';
       updateUI();
     }
- 
+
     function goToHome() {
       stopAllVideos();
       stopAdminPolling();
@@ -2474,19 +2501,19 @@
       document.getElementById('summary-screen').style.display = 'none';
       document.getElementById('home-screen').style.display = 'flex';
     }
- 
+
     function navigateCategory(step) {
       if (step === 1 && currentIndex === totalCategories - 1) {
         showSummary();
         return;
       }
- 
+
       currentIndex += step;
       if (currentIndex < 0) currentIndex = 0;
       if (currentIndex >= totalCategories) currentIndex = totalCategories - 1;
       updateUI(step);
     }
- 
+
     function setVideosActive(view, on) {
       view.querySelectorAll('iframe').forEach(f => {
         if (on) {
@@ -2498,24 +2525,24 @@
         }
       });
     }
- 
+
     function stopAllVideos() {
       document.querySelectorAll('.category-view').forEach(v => setVideosActive(v, false));
     }
- 
+
     function updateUI(dir = 0) {
       if (!views.length) return;
- 
+
       views.forEach((view, idx) => {
         view.classList.remove('dir-next', 'dir-prev');
         if (idx === currentIndex) {
           if (dir !== 0) view.classList.add(dir > 0 ? 'dir-next' : 'dir-prev');
           view.classList.add('active');
           setVideosActive(view, true);
- 
+
           const titleEl = document.getElementById('display-category-title');
           titleEl.innerText = view.getAttribute('data-title');
- 
+
           const splash = document.getElementById('category-splash');
           splash.textContent = view.getAttribute('data-title');
           splash.classList.remove('show');
@@ -2526,11 +2553,11 @@
           setVideosActive(view, false);
         }
       });
- 
+
       document.getElementById('stepper-text').innerText = `${currentIndex + 1} / ${totalCategories}`;
       document.getElementById('prev-btn').disabled = (currentIndex === 0);
       document.getElementById('next-btn').innerText = (currentIndex === totalCategories - 1) ? 'ZAKOŃCZ GŁOSOWANIE ✔' : 'NASTĘPNA KATEGORIA ▶';
- 
+
       const ticksContainer = document.getElementById('stepper-ticks');
       if (ticksContainer.children.length !== totalCategories) {
         ticksContainer.innerHTML = '';
@@ -2547,7 +2574,7 @@
         tick.classList.toggle('current', i === currentIndex);
       });
     }
- 
+
     // ===== Podsumowanie głosów i podbicie kategorii =====
     function showSummary() {
       stopAllVideos();
@@ -2558,7 +2585,7 @@
       if (offline) offline.style.display = 'none';
       renderSummary({ animate: true });
     }
- 
+
     function voteInCategory(idx) {
       if (submitted) return;
       currentIndex = idx;
@@ -2566,7 +2593,7 @@
       document.getElementById('voting-screen').style.display = 'flex';
       updateUI();
     }
- 
+
     function toggleBoost(idx) {
       if (submitted) return;
       const turnedOn = (boostCategory !== idx);
@@ -2574,23 +2601,23 @@
       saveState();
       renderSummary({ pop: turnedOn ? idx : null });
     }
- 
+
     function renderSummary(opts = {}) {
       const list = document.getElementById('summary-list');
       list.innerHTML = '';
       list.classList.toggle('enter', !!opts.animate);
       let voted = 0;
- 
+
       CATEGORIES.forEach((cat, idx) => {
         const clipIdx = votes[idx];
         const clip = (clipIdx !== undefined) ? cat.clips[clipIdx] : null;
         if (clip) voted++;
         const isBoost = !!clip && boostCategory === idx;
- 
+
         const card = document.createElement('div');
         card.className = 'summary-card' + (clip ? '' : ' empty') + (isBoost ? ' boosted' : '') + (opts.pop === idx ? ' pop' : '');
         card.style.setProperty('--i', idx);
- 
+
         const thumb = document.createElement('div');
         thumb.className = 'sc-thumb';
         if (clip) {
@@ -2610,7 +2637,7 @@
           ribbon.textContent = '★ +1 BONUS';
           thumb.appendChild(ribbon);
         }
- 
+
         const body = document.createElement('div');
         body.className = 'sc-body';
         const pick = document.createElement('div');
@@ -2623,7 +2650,7 @@
           pts.textContent = isBoost ? '2 PKT' : '1 PKT';
           body.appendChild(pts);
         }
- 
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-boost';
@@ -2635,58 +2662,58 @@
           btn.textContent = 'ZAGŁOSUJ W TEJ KATEGORII';
           btn.addEventListener('click', () => voteInCategory(idx));
         }
- 
+
         card.appendChild(thumb);
         card.appendChild(body);
         card.appendChild(btn);
         list.appendChild(card);
       });
- 
+
       const hasBoost = boostCategory !== null && votes[boostCategory] !== undefined;
       document.getElementById('stat-votes').textContent = `${voted} / ${totalCategories}`;
       document.getElementById('stat-points').textContent = voted + (hasBoost ? 1 : 0);
       document.getElementById('stat-boost').textContent = hasBoost ? CATEGORIES[boostCategory].title : 'NIE WYBRANO';
- 
+
       const status = document.getElementById('summary-status');
       const who = currentUser ? ' (' + currentUser.name + ')' : '';
       status.textContent = submitted ? '✔ Głosy zatwierdzone' + who + (JSONBIN_CONFIGURED ? '' : ' (tylko lokalnie)') + '. Dziękujemy!' : 'Możesz jeszcze zmienić swoje wybory' + who;
       status.className = submitted ? 'done' : '';
- 
+
       const submitBtn = document.getElementById('submit-btn');
       submitBtn.textContent = submitted ? '✔ GŁOSY ZATWIERDZONE' : 'ZATWIERDŹ GŁOSY ✔';
       submitBtn.disabled = submitted;
- 
+
       const hintText = document.getElementById('summary-hint-text');
       if (submitted) {
         hintText.innerHTML = 'Twoje głosy zostały <strong>zatwierdzone</strong>. Nie można ich już zmienić.';
       } else {
         hintText.innerHTML = 'Wybierz jedną kategorię, w której <strong>podbijasz</strong> swojego faworyta. Dostanie dodatkowy <strong>+1 punkt</strong> (łącznie 2 pkt).';
       }
- 
+
       if (submitted) {
         list.querySelectorAll('.btn-boost').forEach(b => { b.disabled = true; });
       }
     }
- 
+
     async function submitVotes() {
       if (submitted) return;
       if (!currentUser) { goToHome(); requireLogin(); return; }
- 
+
       const voted = Object.keys(votes).length;
       if (voted === 0) { alert('Najpierw wybierz przynajmniej jeden klip.'); return; }
- 
+
       const hasBoost = boostCategory !== null && votes[boostCategory] !== undefined;
       const warnings = [];
       if (voted < totalCategories) warnings.push(`Nie zagłosowano w ${totalCategories - voted} kategoriach.`);
       if (!hasBoost) warnings.push('Nie wykorzystano podbicia +1.');
       if (warnings.length && !confirm(warnings.join('\n') + '\n\nZatwierdzić mimo to? Później nie będzie można zmienić głosów.')) return;
- 
+
       const btn = document.getElementById('submit-btn');
       const status = document.getElementById('summary-status');
       btn.disabled = true;
       status.className = '';
       status.textContent = 'Zapisywanie głosów…';
- 
+
       try {
         if (JSONBIN_CONFIGURED) {
           const data = await BinManager.read(0, true);
@@ -2709,14 +2736,14 @@
         showOfflineVoteCode();
       }
     }
- 
+
     function playSelectAnimation(card) {
       card.classList.remove('flash');
       void card.offsetWidth;
       card.classList.add('flash');
       setTimeout(() => card.classList.remove('flash'), 800);
     }
- 
+
     function selectCard(cardElement, catIdx, clipIdx) {
       if (!currentUser || submitted) return;
       const currentGrid = views[currentIndex];
@@ -2733,20 +2760,20 @@
       const activeBadge = cardElement.querySelector('.vote-badge');
       if (activeBadge) activeBadge.innerText = '✔ TWÓJ GŁOS';
     }
- 
+
     function openOverlay(url, name, isImage) {
       const overlay = document.getElementById('media-overlay');
       const mediaBox = document.getElementById('overlay-media');
       document.getElementById('overlay-title').innerText = name;
- 
+
       mediaBox.innerHTML = isImage
         ? `<img src="${url}" alt="${name}">`
         : `<iframe src="${url}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
- 
+
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
- 
+
     function closeOverlay() {
       const overlay = document.getElementById('media-overlay');
       const mediaBox = document.getElementById('overlay-media');
@@ -2754,11 +2781,11 @@
       overlay.classList.remove('open');
       document.body.style.overflow = '';
     }
- 
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeOverlay();
     });
- 
+
     initAuth();
   </script>
 </body>
